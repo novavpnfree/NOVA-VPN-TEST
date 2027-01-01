@@ -1,0 +1,2772 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="NOVA VPN, зимняя версия 2027. Четыре подписки для Happ: скопируй ссылку и вставь её в приложение.">
+  <title>NOVA VPN — Winter 2027</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23f2cf87'/%3E%3Cpath d='M9 24V8h3l8 11V8h3v16h-3L12 13v11Z' fill='%23150f05'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Golos+Text:wght@400;600&display=swap">
+  <style>
+    :root {
+      --gold: #f2cf87;
+      --ice: #8fd3ff;
+      --berry: #ff5d78;
+      --mint: #6fe3b0;
+      --text: #f3f6fc;
+      --soft: #b9c8de;
+      --muted: #8697b3;
+      --line: rgba(255, 255, 255, .11);
+      --fd: 'Cormorant Garamond', Georgia, serif;
+      --fb: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif
+    }
+
+    *,
+    ::before,
+    ::after {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000;
+      color: var(--text);
+      font: 400 15px/1.6 var(--fb);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(70% 42% at 6% -8%, rgba(47, 111, 158, .5), transparent 70%), radial-gradient(46% 30% at 98% 0, rgba(201, 146, 47, .2), transparent 70%), radial-gradient(90% 40% at 50% 110%, rgba(31, 138, 99, .15), transparent 72%)
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit;
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ice);
+      outline-offset: 3px;
+      border-radius: 8px
+    }
+
+    .wrap {
+      width: min(1120px, 100% - 32px);
+      margin-inline: auto
+    }
+
+    /* снег: только transform, на телефонах один слой */
+    .snow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden
+    }
+
+    .snow::before,
+    .snow::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -300px;
+      width: 100%;
+      height: calc(100% + 300px);
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' fill='%23eaf4ff'%3E%3Ccircle cx='30' cy='40' r='1.6' opacity='.7'/%3E%3Ccircle cx='110' cy='150' r='1.3' opacity='.55'/%3E%3Ccircle cx='190' cy='70' r='1.8' opacity='.7'/%3E%3Ccircle cx='260' cy='210' r='1.4' opacity='.55'/%3E%3Ccircle cx='70' cy='250' r='1.5' opacity='.6'/%3E%3Ccircle cx='220' cy='20' r='1.2' opacity='.5'/%3E%3C/svg%3E");
+      animation: fall 26s linear infinite
+    }
+
+    .snow::after {
+      display: none;
+      background-size: 150px;
+      background-position: 60px 0;
+      animation-duration: 15s;
+      opacity: .8
+    }
+
+    @media(hover:hover) and (pointer:fine) {
+      .snow::after {
+        display: block
+      }
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(300px)
+      }
+    }
+
+    /* шапка: только логотип */
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, .82);
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      height: 58px;
+      width: max-content
+    }
+
+    .mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #fff5d6, #f0c96f 45%, #b9852f);
+      color: #1d1406;
+      font: 600 22px/1 var(--fd)
+    }
+
+    .mark svg {
+      position: absolute;
+      left: -7px;
+      top: -9px;
+      width: 27px;
+      height: 23px;
+      transform: rotate(-14deg)
+    }
+
+    .brand b {
+      display: block;
+      font-size: 15px;
+      line-height: 1;
+      letter-spacing: .18em
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    /* кнопки */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 0;
+      border-radius: 99px;
+      background: var(--c, var(--gold));
+      color: #06080d;
+      font: 600 14.5px/1.1 var(--fb);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform .15s, filter .2s, background-color .2s
+    }
+
+    .btn:active {
+      transform: scale(.97)
+    }
+
+    .btn:disabled {
+      cursor: default
+    }
+
+    @media(hover:hover) {
+      .btn:hover {
+        filter: brightness(1.1)
+      }
+    }
+
+    .btn.ghost {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--text)
+    }
+
+    .btn.sm {
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 13px
+    }
+
+    .btn.done {
+      background: var(--mint)
+    }
+
+    .btn.ghost.hl {
+      background: var(--gold);
+      border-color: transparent;
+      color: #1c1405
+    }
+
+    .fb {
+      flex: 0 0 100%;
+      margin-top: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #05070b;
+      color: #d5ebff;
+      font: 12px/1.55 ui-monospace, Consolas, monospace;
+      overflow-wrap: anywhere;
+      user-select: all;
+      -webkit-user-select: all
+    }
+
+    /* главный экран */
+    .hero {
+      display: grid;
+      gap: 30px;
+      align-items: center;
+      padding: 34px 0 40px
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 6px 13px;
+      border: 1px solid rgba(242, 207, 135, .3);
+      border-radius: 99px;
+      background: rgba(201, 146, 47, .08);
+      color: #f2dda6;
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(111, 227, 176, .18)
+    }
+
+    h1 {
+      margin: 16px 0 12px;
+      font: 600 clamp(38px, 9vw, 66px)/1.02 var(--fd);
+      letter-spacing: -.015em
+    }
+
+    h1 em {
+      display: block;
+      font-style: italic;
+      background: linear-gradient(100deg, #fff5d8, var(--gold) 45%, #c9922f 80%, var(--berry));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent
+    }
+
+    .lead {
+      max-width: 480px;
+      margin: 0;
+      color: var(--soft);
+      font-size: 16px
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px
+    }
+
+    .art {
+      width: 100%;
+      max-width: 380px;
+      margin-inline: auto
+    }
+
+    .art svg {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    /* секции */
+    .sec {
+      padding: 44px 0
+    }
+
+    .sh {
+      max-width: 640px;
+      margin: 0 0 26px
+    }
+
+    .sh h2 {
+      margin: 0;
+      font: 600 clamp(30px, 5vw, 44px)/1.1 var(--fd)
+    }
+
+    .sh p {
+      max-width: 520px;
+      margin: 10px 0 0;
+      color: var(--soft)
+    }
+
+    .foot {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    /* подписки */
+    .plans {
+      display: grid;
+      gap: 18px 14px
+    }
+
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 24px 18px 18px;
+      border: 1px solid var(--line);
+      border: 1px solid color-mix(in srgb, var(--c) 38%, transparent);
+      border-radius: 18px;
+      background: #04060a;
+      background: linear-gradient(165deg, color-mix(in srgb, var(--c) 11%, #04060a), #020305 70%)
+    }
+
+    .plan.rec {
+      border-color: var(--c);
+      box-shadow: 0 0 36px -14px var(--c)
+    }
+
+    .tag {
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      padding: 3px 11px;
+      border-radius: 99px;
+      background: var(--c);
+      color: #06080d;
+      font-size: 11.5px;
+      font-weight: 600
+    }
+
+    .ico {
+      width: 42px;
+      height: 42px;
+      padding: 9px;
+      border-radius: 12px;
+      color: var(--c);
+      background: color-mix(in srgb, var(--c) 14%, transparent)
+    }
+
+    .ico svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .plan h3 {
+      margin: 6px 0 0;
+      font: 600 26px/1.1 var(--fd)
+    }
+
+    .plan p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 13.5px
+    }
+
+    .plan ul {
+      display: grid;
+      gap: 7px;
+      margin: 6px 0 10px;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+      color: var(--soft);
+      font-size: 13px
+    }
+
+    .plan li::before {
+      content: '✓';
+      margin-right: 8px;
+      color: var(--c);
+      font-weight: 600
+    }
+
+    .plan .btn {
+      margin-top: auto
+    }
+
+    /* шаги */
+    .steps {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: s
+    }
+
+    .step {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #05070b
+    }
+
+    .step::before {
+      counter-increment: s;
+      content: counter(s);
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(111, 227, 176, .45);
+      border-radius: 50%;
+      color: var(--mint);
+      font: italic 600 20px/1 var(--fd)
+    }
+
+    .step b {
+      display: block;
+      font: 600 21px/1.2 var(--fd)
+    }
+
+    .step p {
+      margin: 4px 0 0;
+      color: var(--soft);
+      font-size: 13.5px
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px
+    }
+
+    /* серверы */
+    .box {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #05070b
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px
+    }
+
+    .tabs .btn[aria-pressed=true] {
+      background: var(--c);
+      border-color: transparent;
+      color: #06080d
+    }
+
+    #q {
+      width: 100%;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #000;
+      color: #fff;
+      font: 16px var(--fb)
+    }
+
+    #q:focus {
+      outline: none;
+      border-color: var(--ice)
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px
+    }
+
+    .chips button {
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: none;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .chips button[aria-pressed=true] {
+      border-color: var(--ice);
+      background: var(--ice);
+      color: #06080d
+    }
+
+    .chips i {
+      margin-left: 5px;
+      font-style: normal;
+      opacity: .65
+    }
+
+    #info {
+      margin: 12px 0 8px;
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    #list {
+      max-height: min(420px, 56vh);
+      overflow: auto;
+      overscroll-behavior: contain
+    }
+
+    .srv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: none;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation
+    }
+
+    .srv span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px
+    }
+
+    .srv small {
+      flex: none;
+      color: var(--ice);
+      font-size: 11px;
+      font-weight: 600
+    }
+
+    .srv.done {
+      border-color: rgba(111, 227, 176, .6);
+      background: rgba(31, 138, 99, .16)
+    }
+
+    .srv.done small {
+      color: var(--mint)
+    }
+
+    @media(hover:hover) {
+      .srv:hover {
+        border-color: var(--ice)
+      }
+    }
+
+    .skel {
+      height: 46px;
+      margin-top: 6px;
+      border-radius: 12px;
+      background: rgba(143, 211, 255, .06);
+      animation: pulse 1.2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: .4
+      }
+    }
+
+    .empty {
+      padding: 22px 12px;
+      color: var(--muted);
+      text-align: center
+    }
+
+    #more {
+      width: 100%;
+      margin-top: 10px
+    }
+
+    /* вопросы */
+    .faq {
+      max-width: 760px
+    }
+
+    details {
+      border-bottom: 1px solid var(--line)
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 56px;
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none
+    }
+
+    summary::-webkit-details-marker {
+      display: none
+    }
+
+    summary::after {
+      content: '+';
+      color: var(--gold);
+      font-size: 24px;
+      line-height: 1;
+      transition: transform .2s
+    }
+
+    details[open] summary::after {
+      transform: rotate(45deg)
+    }
+
+    details p {
+      margin: 0 0 16px;
+      max-width: 64ch;
+      color: var(--soft)
+    }
+
+    /* подвал */
+    footer {
+      padding: 16px 0 calc(20px + env(safe-area-inset-bottom));
+      background: #000;
+      color: var(--muted);
+      font-size: 12.5px
+    }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px 20px
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 50;
+      max-width: calc(100% - 32px);
+      padding: 11px 16px;
+      border: 1px solid rgba(160, 240, 205, .35);
+      border-radius: 14px;
+      background: #0a2a26;
+      color: #f2fbf7;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      pointer-events: none;
+      transition: opacity .25s, transform .25s
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0)
+    }
+
+    @media(min-width:640px) {
+      .plans {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media(min-width:860px) {
+      .hero {
+        grid-template-columns: 1.05fr .95fr;
+        gap: 48px;
+        padding: 64px 0 72px
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .sec {
+        padding: 64px 0
+      }
+    }
+
+    @media(min-width:1040px) {
+      .plans {
+        grid-template-columns: repeat(4, 1fr)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      *,
+      ::before,
+      ::after {
+        animation: none !important;
+        transition: none !important
+      }
+    }
+
+    .aurora {
+      position: fixed;
+      left: -20%;
+      right: -20%;
+      top: -20%;
+      height: 80vh;
+      z-index: -2;
+      pointer-events: none;
+      background: radial-gradient(35% 45% at 25% 50%, rgba(60, 190, 255, .3), transparent 70%), radial-gradient(30% 40% at 65% 40%, rgba(160, 90, 255, .28), transparent 70%), radial-gradient(28% 35% at 85% 65%, rgba(255, 80, 130, .18), transparent 70%)
+    }
+
+    @media(hover:hover) {
+      .aurora {
+        animation: aur 18s ease-in-out infinite alternate
+      }
+    }
+
+    @keyframes aur {
+      to {
+        transform: translate3d(8%, 6%, 0) scale(1.1)
+      }
+    }
+
+    .garland {
+      display: block;
+      width: 100%;
+      height: 34px;
+      pointer-events: none
+    }
+
+    .tw0,
+    .tw1,
+    .tw2 {
+      animation: tw 2.4s ease-in-out infinite
+    }
+
+    .tw1 {
+      animation-delay: -.8s
+    }
+
+    .tw2 {
+      animation-delay: -1.6s
+    }
+
+    @keyframes tw {
+      50% {
+        opacity: .25
+      }
+    }
+
+    .count {
+      display: grid;
+      gap: 18px;
+      padding: 26px 16px;
+      border: 1px solid rgba(242, 207, 135, .4);
+      border-radius: 24px;
+      background: linear-gradient(130deg, #2a0f45, #0a2a57 55%, #073d30);
+      box-shadow: 0 0 60px -20px rgba(160, 90, 255, .7);
+      text-align: center
+    }
+
+    .count h2 {
+      margin: 0;
+      font: 600 clamp(28px, 5vw, 42px)/1.1 var(--fd)
+    }
+
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto
+    }
+
+    .cells div {
+      padding: 14px 4px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0, 0, 0, .45)
+    }
+
+    .cells b {
+      display: block;
+      color: var(--gold);
+      font: 600 clamp(30px, 8vw, 52px)/1 var(--fd);
+      font-variant-numeric: tabular-nums
+    }
+
+    .cells span {
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .feats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px
+    }
+
+    .feat {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #05070b;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--c) 24%, #05070b), #05070b 65%);
+      transition: transform .25s, border-color .25s
+    }
+
+    .feat svg {
+      width: 34px;
+      height: 34px;
+      fill: none;
+      stroke: var(--c);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px var(--c))
+    }
+
+    .feat h3 {
+      margin: 12px 0 4px;
+      font: 600 24px/1.1 var(--fd)
+    }
+
+    .feat p {
+      margin: 0;
+      color: var(--soft);
+      font-size: 13.5px
+    }
+
+    @media(hover:hover) {
+      .feat:hover {
+        transform: translateY(-5px);
+        border-color: var(--c)
+      }
+    }
+
+    .marquee {
+      overflow: hidden;
+      margin: 20px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(143, 211, 255, .12), rgba(255, 93, 120, .12), rgba(111, 227, 176, .12))
+    }
+
+    .marquee div {
+      display: flex;
+      width: max-content;
+      animation: run 36s linear infinite
+    }
+
+    .marquee span {
+      padding-right: 34px;
+      color: var(--gold);
+      font: italic 600 26px var(--fd);
+      white-space: nowrap
+    }
+
+    @keyframes run {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .cmp {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #05070b
+    }
+
+    .cmp table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      text-align: center
+    }
+
+    .cmp th,
+    .cmp td {
+      padding: 15px 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .cmp th {
+      color: var(--gold);
+      font: 600 20px var(--fd)
+    }
+
+    .cmp td {
+      color: var(--soft);
+      font-size: 13px
+    }
+
+    .cmp th:first-child,
+    .cmp td:first-child {
+      padding-left: 18px;
+      color: var(--text);
+      text-align: left
+    }
+
+    .cmp tr:hover td {
+      background: rgba(143, 211, 255, .07)
+    }
+
+    .showcase {
+      display: grid;
+      gap: 30px;
+      align-items: center
+    }
+
+    .phone {
+      display: block;
+      width: min(260px, 80%);
+      margin: 0 auto;
+      filter: drop-shadow(0 0 40px rgba(143, 211, 255, .35))
+    }
+
+    .ring {
+      transform-origin: 130px 180px;
+      animation: puls 2.4s ease-out infinite
+    }
+
+    @keyframes puls {
+      from {
+        transform: scale(1);
+        opacity: .7
+      }
+
+      to {
+        transform: scale(1.6);
+        opacity: 0
+      }
+    }
+
+    .greet {
+      display: grid;
+      gap: 20px;
+      align-items: center;
+      padding: 30px 18px;
+      border: 1px solid rgba(255, 93, 120, .4);
+      border-radius: 26px;
+      background: linear-gradient(160deg, #3a0d20, #08101f 60%);
+      text-align: center
+    }
+
+    .greet svg {
+      display: block;
+      width: min(320px, 100%);
+      margin: 0 auto
+    }
+
+    .greet h2 {
+      margin: 0;
+      font: 600 clamp(30px, 5vw, 46px)/1.1 var(--fd)
+    }
+
+    .greet p {
+      color: var(--soft)
+    }
+
+    .land {
+      display: block;
+      width: 100%;
+      height: clamp(190px, 28vw, 330px);
+      margin-top: 40px
+    }
+
+    .win {
+      animation: tw 5s ease-in-out infinite
+    }
+
+    .plan {
+      transition: transform .15s
+    }
+
+    #fx {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 60;
+      pointer-events: none
+    }
+
+    .rv {
+      transition: opacity .6s, transform .6s
+    }
+
+    .rv.hide {
+      opacity: 0;
+      transform: translateY(24px)
+    }
+
+    @media(min-width:860px) {
+
+      .showcase,
+      .greet {
+        grid-template-columns: 1fr 1fr;
+        text-align: left
+      }
+    }
+
+    @media (hover: none) {
+      .land * {
+        animation: none
+      }
+    }
+
+    /* вход главного экрана */
+    .hero>div:first-child>* {
+      animation: rise .8s cubic-bezier(.2, .9, .25, 1.2) backwards
+    }
+
+    .hero>div:first-child>:nth-child(2) {
+      animation-delay: .12s
+    }
+
+    .hero>div:first-child>:nth-child(3) {
+      animation-delay: .24s
+    }
+
+    .hero>div:first-child>:nth-child(4) {
+      animation-delay: .36s
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(34px)
+      }
+    }
+
+    .art {
+      animation: zoom 1.1s cubic-bezier(.2, .9, .25, 1.15) backwards, float 6s ease-in-out 1.1s infinite
+    }
+
+    @keyframes zoom {
+      from {
+        opacity: 0;
+        transform: scale(.8) rotate(-6deg)
+      }
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .art path[d^="M160 82"] {
+      stroke-dasharray: 620;
+      animation: draw 2.2s ease .3s backwards
+    }
+
+    @keyframes draw {
+      from {
+        stroke-dashoffset: 620
+      }
+    }
+
+    .art path[d^="M160 53"] {
+      transform-origin: 160px 66px;
+      animation: star 3s ease-in-out infinite
+    }
+
+    @keyframes star {
+      50% {
+        transform: scale(1.35) rotate(36deg)
+      }
+    }
+
+    .art path[fill="url(#au)"] {
+      animation: wave 7s ease-in-out infinite alternate
+    }
+
+    @keyframes wave {
+      from {
+        transform: translateX(-16px)
+      }
+
+      to {
+        transform: translateX(16px) translateY(8px)
+      }
+    }
+
+    /* карточки выезжают по очереди */
+    .rv:not(.hide) :is(.plan, .feat, .step, details, .cmp tr) {
+      animation: pop .7s cubic-bezier(.2, .9, .25, 1.2) backwards
+    }
+
+    .rv:not(.hide) :is(.plans, .feats, .steps, .faq, tbody)>:nth-child(2) {
+      animation-delay: .09s
+    }
+
+    .rv:not(.hide) :is(.plans, .feats, .steps, .faq, tbody)>:nth-child(3) {
+      animation-delay: .18s
+    }
+
+    .rv:not(.hide) :is(.plans, .feats, .steps, .faq, tbody)>:nth-child(4) {
+      animation-delay: .27s
+    }
+
+    .rv:not(.hide) :is(.plans, .feats, .steps, .faq, tbody)>:nth-child(5) {
+      animation-delay: .36s
+    }
+
+    .rv:not(.hide) :is(.plans, .feats, .steps, .faq, tbody)>:nth-child(6) {
+      animation-delay: .45s
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(46px) scale(.9)
+      }
+    }
+
+    details[open] p {
+      animation: slide .35s ease
+    }
+
+    @keyframes slide {
+      from {
+        opacity: 0;
+        transform: translateY(-10px)
+      }
+    }
+
+    /* кнопки и свечение */
+    .btn {
+      position: relative;
+      overflow: hidden
+    }
+
+    .btn:not(.ghost)::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 35%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent);
+      transform: translateX(-160%) skewX(-20deg);
+      animation: shine 4s ease-in-out infinite;
+      pointer-events: none
+    }
+
+    @keyframes shine {
+
+      0%,
+      60% {
+        transform: translateX(-160%) skewX(-20deg)
+      }
+
+      100% {
+        transform: translateX(420%) skewX(-20deg)
+      }
+    }
+
+    .plan.rec::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 18px;
+      box-shadow: 0 0 46px -4px var(--c);
+      opacity: .15;
+      animation: glow 2s ease-in-out infinite alternate;
+      pointer-events: none
+    }
+
+    @keyframes glow {
+      to {
+        opacity: .85
+      }
+    }
+
+    .plan:active,
+    .feat:active {
+      transform: scale(.97)
+    }
+
+    .marquee:hover div {
+      animation-play-state: paused
+    }
+
+    .spark {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      margin: -3px;
+      border-radius: 50%;
+      z-index: 70;
+      pointer-events: none
+    }
+
+    .shoot {
+      position: fixed;
+      z-index: -1;
+      width: 130px;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #fff);
+      opacity: 0;
+      pointer-events: none;
+      animation: shoot 9s linear infinite
+    }
+
+    @keyframes shoot {
+      0% {
+        opacity: 0;
+        transform: rotate(28deg) translateX(-120px)
+      }
+
+      2% {
+        opacity: 1
+      }
+
+      12%,
+      100% {
+        opacity: 0;
+        transform: rotate(28deg) translateX(340px)
+      }
+    }
+
+    #bar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 80;
+      transform: scaleX(0);
+      transform-origin: 0 0;
+      background: linear-gradient(90deg, var(--ice), var(--gold), var(--berry));
+      pointer-events: none
+    }
+  </style>
+</head>
+
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#" aria-label="NOVA VPN, наверх">
+        <span class="mark" aria-hidden="true">N<svg viewBox="0 0 40 34">
+            <path d="M6 27C6 13 17 4 28 7c-2 4-1 9 3 13 2 2 4 4 5 7Z" fill="#e8344f" />
+            <rect x="2" y="25" width="36" height="8" rx="4" fill="#f4f8ff" />
+            <circle cx="29" cy="6" r="4.4" fill="#fff" />
+          </svg></span>
+        <span><b>NOVA VPN</b><small>Winter 2027</small></span>
+      </a>
+    </div>
+  </header>
+  <svg class="garland" viewBox="0 0 1200 34" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 6 Q75 30 150 6 Q225 30 300 6 Q375 30 450 6 Q525 30 600 6 Q675 30 750 6 Q825 30 900 6 Q975 30 1050 6 Q1125 30 1200 6" fill="none" stroke="#8aa4c8" stroke-opacity=".5" />
+    <circle cx="12" cy="15" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw0" />
+    <circle cx="12" cy="14" r="3.4" fill="#ffd98a" class="tw0" />
+    <circle cx="37" cy="20" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw1" />
+    <circle cx="37" cy="19" r="3.4" fill="#8fd3ff" class="tw1" />
+    <circle cx="62" cy="23" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw2" />
+    <circle cx="62" cy="22" r="3.4" fill="#ff6b80" class="tw2" />
+    <circle cx="87" cy="23" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw0" />
+    <circle cx="87" cy="22" r="3.4" fill="#6fe3b0" class="tw0" />
+    <circle cx="112" cy="21" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw1" />
+    <circle cx="112" cy="20" r="3.4" fill="#ffd98a" class="tw1" />
+    <circle cx="137" cy="15" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw2" />
+    <circle cx="137" cy="14" r="3.4" fill="#8fd3ff" class="tw2" />
+    <circle cx="162" cy="15" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw0" />
+    <circle cx="162" cy="14" r="3.4" fill="#ff6b80" class="tw0" />
+    <circle cx="187" cy="20" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw1" />
+    <circle cx="187" cy="19" r="3.4" fill="#6fe3b0" class="tw1" />
+    <circle cx="212" cy="23" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw2" />
+    <circle cx="212" cy="22" r="3.4" fill="#ffd98a" class="tw2" />
+    <circle cx="237" cy="23" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw0" />
+    <circle cx="237" cy="22" r="3.4" fill="#8fd3ff" class="tw0" />
+    <circle cx="262" cy="21" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw1" />
+    <circle cx="262" cy="20" r="3.4" fill="#ff6b80" class="tw1" />
+    <circle cx="287" cy="15" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw2" />
+    <circle cx="287" cy="14" r="3.4" fill="#6fe3b0" class="tw2" />
+    <circle cx="312" cy="15" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw0" />
+    <circle cx="312" cy="14" r="3.4" fill="#ffd98a" class="tw0" />
+    <circle cx="337" cy="20" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw1" />
+    <circle cx="337" cy="19" r="3.4" fill="#8fd3ff" class="tw1" />
+    <circle cx="362" cy="23" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw2" />
+    <circle cx="362" cy="22" r="3.4" fill="#ff6b80" class="tw2" />
+    <circle cx="387" cy="23" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw0" />
+    <circle cx="387" cy="22" r="3.4" fill="#6fe3b0" class="tw0" />
+    <circle cx="412" cy="21" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw1" />
+    <circle cx="412" cy="20" r="3.4" fill="#ffd98a" class="tw1" />
+    <circle cx="437" cy="15" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw2" />
+    <circle cx="437" cy="14" r="3.4" fill="#8fd3ff" class="tw2" />
+    <circle cx="462" cy="15" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw0" />
+    <circle cx="462" cy="14" r="3.4" fill="#ff6b80" class="tw0" />
+    <circle cx="487" cy="20" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw1" />
+    <circle cx="487" cy="19" r="3.4" fill="#6fe3b0" class="tw1" />
+    <circle cx="512" cy="23" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw2" />
+    <circle cx="512" cy="22" r="3.4" fill="#ffd98a" class="tw2" />
+    <circle cx="537" cy="23" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw0" />
+    <circle cx="537" cy="22" r="3.4" fill="#8fd3ff" class="tw0" />
+    <circle cx="562" cy="21" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw1" />
+    <circle cx="562" cy="20" r="3.4" fill="#ff6b80" class="tw1" />
+    <circle cx="587" cy="15" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw2" />
+    <circle cx="587" cy="14" r="3.4" fill="#6fe3b0" class="tw2" />
+    <circle cx="612" cy="15" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw0" />
+    <circle cx="612" cy="14" r="3.4" fill="#ffd98a" class="tw0" />
+    <circle cx="637" cy="20" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw1" />
+    <circle cx="637" cy="19" r="3.4" fill="#8fd3ff" class="tw1" />
+    <circle cx="662" cy="23" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw2" />
+    <circle cx="662" cy="22" r="3.4" fill="#ff6b80" class="tw2" />
+    <circle cx="687" cy="23" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw0" />
+    <circle cx="687" cy="22" r="3.4" fill="#6fe3b0" class="tw0" />
+    <circle cx="712" cy="21" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw1" />
+    <circle cx="712" cy="20" r="3.4" fill="#ffd98a" class="tw1" />
+    <circle cx="737" cy="15" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw2" />
+    <circle cx="737" cy="14" r="3.4" fill="#8fd3ff" class="tw2" />
+    <circle cx="762" cy="15" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw0" />
+    <circle cx="762" cy="14" r="3.4" fill="#ff6b80" class="tw0" />
+    <circle cx="787" cy="20" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw1" />
+    <circle cx="787" cy="19" r="3.4" fill="#6fe3b0" class="tw1" />
+    <circle cx="812" cy="23" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw2" />
+    <circle cx="812" cy="22" r="3.4" fill="#ffd98a" class="tw2" />
+    <circle cx="837" cy="23" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw0" />
+    <circle cx="837" cy="22" r="3.4" fill="#8fd3ff" class="tw0" />
+    <circle cx="862" cy="21" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw1" />
+    <circle cx="862" cy="20" r="3.4" fill="#ff6b80" class="tw1" />
+    <circle cx="887" cy="15" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw2" />
+    <circle cx="887" cy="14" r="3.4" fill="#6fe3b0" class="tw2" />
+    <circle cx="912" cy="15" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw0" />
+    <circle cx="912" cy="14" r="3.4" fill="#ffd98a" class="tw0" />
+    <circle cx="937" cy="20" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw1" />
+    <circle cx="937" cy="19" r="3.4" fill="#8fd3ff" class="tw1" />
+    <circle cx="962" cy="23" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw2" />
+    <circle cx="962" cy="22" r="3.4" fill="#ff6b80" class="tw2" />
+    <circle cx="987" cy="23" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw0" />
+    <circle cx="987" cy="22" r="3.4" fill="#6fe3b0" class="tw0" />
+    <circle cx="1012" cy="21" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw1" />
+    <circle cx="1012" cy="20" r="3.4" fill="#ffd98a" class="tw1" />
+    <circle cx="1037" cy="15" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw2" />
+    <circle cx="1037" cy="14" r="3.4" fill="#8fd3ff" class="tw2" />
+    <circle cx="1062" cy="15" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw0" />
+    <circle cx="1062" cy="14" r="3.4" fill="#ff6b80" class="tw0" />
+    <circle cx="1087" cy="20" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw1" />
+    <circle cx="1087" cy="19" r="3.4" fill="#6fe3b0" class="tw1" />
+    <circle cx="1112" cy="23" r="8.0" fill="#ffd98a" fill-opacity=".22" class="tw2" />
+    <circle cx="1112" cy="22" r="3.4" fill="#ffd98a" class="tw2" />
+    <circle cx="1137" cy="23" r="8.0" fill="#8fd3ff" fill-opacity=".22" class="tw0" />
+    <circle cx="1137" cy="22" r="3.4" fill="#8fd3ff" class="tw0" />
+    <circle cx="1162" cy="21" r="8.0" fill="#ff6b80" fill-opacity=".22" class="tw1" />
+    <circle cx="1162" cy="20" r="3.4" fill="#ff6b80" class="tw1" />
+    <circle cx="1187" cy="15" r="8.0" fill="#6fe3b0" fill-opacity=".22" class="tw2" />
+    <circle cx="1187" cy="14" r="3.4" fill="#6fe3b0" class="tw2" />
+  </svg>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="chip"><span class="dot" aria-hidden="true"></span>Четыре подписки работают</p>
+        <h1>Твоя зима.<em>Твои границы.</em></h1>
+        <p class="lead">Выбери подписку, нажми «Скопировать» и вставь ссылку в Happ. Бесплатно и без регистрации.</p>
+        <div class="cta">
+          <button class="btn" type="button" data-copy="auto">Скопировать AUTO</button>
+          <a class="btn ghost" href="#plans">Все подписки</a>
+        </div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Щит NOVA над зимним лесом под северным сиянием">
+          <defs>
+            <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#050d22" />
+              <stop offset="1" stop-color="#17407a" />
+            </linearGradient>
+            <linearGradient id="au" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6fe3b0" stop-opacity="0" />
+              <stop offset=".45" stop-color="#8fd3ff" stop-opacity=".6" />
+              <stop offset="1" stop-color="#b080ff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff3d2" />
+              <stop offset=".5" stop-color="#f2cf87" />
+              <stop offset="1" stop-color="#b9852f" />
+            </linearGradient>
+            <radialGradient id="gl">
+              <stop offset="0" stop-color="#f2cf87" stop-opacity=".4" />
+              <stop offset="1" stop-color="#f2cf87" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="cp">
+              <circle cx="160" cy="160" r="152" />
+            </clipPath>
+            <path id="pine" d="M0 -34L13 -10H6L17 6H8L21 26H-21L-8 6H-17L-6 -10H-13Z" fill="#06142b" />
+          </defs>
+          <circle cx="160" cy="160" r="152" fill="url(#sk)" />
+          <g clip-path="url(#cp)">
+            <path d="M-20 130C50 70 110 120 180 80S300 90 340 70V190H-20Z" fill="url(#au)" />
+            <g fill="#fff">
+              <circle cx="40" cy="60" r="1.4" />
+              <circle cx="92" cy="34" r="1.1" />
+              <circle cx="150" cy="30" r="1.3" />
+              <circle cx="214" cy="26" r="1.5" />
+              <circle cx="62" cy="108" r="1" />
+              <circle cx="252" cy="130" r="1.1" />
+            </g>
+            <circle cx="258" cy="58" r="15" fill="#fff3d2" />
+            <circle cx="265" cy="53" r="13" fill="#091630" />
+            <path d="M-10 250 66 138l34 44 40-64 56 78 34-36 60 90v50H-10Z" fill="#0f2c58" />
+            <path d="M66 138 78 154 66 162 54 154ZM140 118 154 138 140 146 126 138ZM230 160 238 172 230 178 219 172Z" fill="#e6f2ff" />
+            <path d="M-10 262Q70 240 160 256T340 250V330H-10Z" fill="#eaf5ff" />
+            <use href="#pine" x="34" y="254" />
+            <use href="#pine" x="66" y="264" />
+            <use href="#pine" x="256" y="256" />
+            <use href="#pine" x="290" y="266" />
+          </g>
+          <circle cx="160" cy="160" r="152" fill="none" stroke="#bee1ff" stroke-opacity=".3" stroke-width="2" />
+          <circle cx="160" cy="150" r="100" fill="url(#gl)" />
+          <path d="M160 53 163.1 61.8 172.4 62 164.9 67.6 167.6 76.5 160 71.2 152.4 76.5 155.1 67.6 147.6 62 156.9 61.8Z" fill="url(#gd)" />
+          <path d="M160 82 220 104v50c0 40-25 68-60 82-35-14-60-42-60-82v-50Z" fill="#070d1f" fill-opacity=".92" stroke="url(#gd)" stroke-width="4" stroke-linejoin="round" />
+          <path d="M136 200V120H150L172 168V120H184V200H170L148 152V200Z" fill="url(#gd)" />
+          <path d="M240 112 242 118 248 120 242 122 240 128 238 122 232 120 238 118ZM84 92 85.5 96.5 90 98 85.5 99.5 84 104 82.5 99.5 78 98 82.5 96.5Z" fill="#fff3d2" />
+        </svg>
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <div class="count">
+        <h2 id="ct">До 2027 года осталось</h2>
+        <div class="cells" id="cells">
+          <div><b id="cd">00</b><span>дней</span></div>
+          <div><b id="ch">00</b><span>часов</span></div>
+          <div><b id="cm">00</b><span>минут</span></div>
+          <div><b id="cs">00</b><span>секунд</span></div>
+        </div>
+        <div><button class="btn" type="button" id="boom">Запустить салют</button></div>
+      </div>
+    </section>
+    <section class="wrap sec">
+      <div class="sh">
+        <h2>Что внутри</h2>
+      </div>
+      <div class="feats">
+        <article class="feat" style="--c:#f2cf87"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 9h11v11H9zM5 15H4V4h11v1" />
+          </svg>
+          <h3>Один клик</h3>
+          <p>Кнопка сразу кладёт ссылку в буфер обмена.</p>
+        </article>
+        <article class="feat" style="--c:#8fd3ff"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+          </svg>
+          <h3>Четыре подписки</h3>
+          <p>NOVA VPN, AUTO, BS AUTO и NOVA VPN BS.</p>
+        </article>
+        <article class="feat" style="--c:#6fe3b0"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5" />
+          </svg>
+          <h3>Автообновление</h3>
+          <p>Подписки сами обновляют список серверов.</p>
+        </article>
+        <article class="feat" style="--c:#c79bff"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01" />
+          </svg>
+          <h3>До 300 серверов</h3>
+          <p>В ручном списке BS сервер выбираешь сам.</p>
+        </article>
+        <article class="feat" style="--c:#ff5d78"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12l4 4L19 6" />
+          </svg>
+          <h3>Без регистрации</h3>
+          <p>Ничего заполнять не нужно.</p>
+        </article>
+        <article class="feat" style="--c:#ffb36b"><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7C9 7 7 3 9 3s3 4 3 4 1-4 3-4 0 4-3 4" />
+          </svg>
+          <h3>Бесплатно</h3>
+          <p>Подписки стоят 0 ₽.</p>
+        </article>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true">
+      <div>
+        <span>VLESS ✦</span>
+        <span>VMESS ✦</span>
+        <span>TROJAN ✦</span>
+        <span>Shadowsocks ✦</span>
+        <span>Hysteria2 ✦</span>
+        <span>TUIC ✦</span>
+        <span>WireGuard ✦</span>
+        <span>VLESS ✦</span>
+        <span>VMESS ✦</span>
+        <span>TROJAN ✦</span>
+        <span>Shadowsocks ✦</span>
+        <span>Hysteria2 ✦</span>
+        <span>TUIC ✦</span>
+        <span>WireGuard ✦</span>
+        <span>VLESS ✦</span>
+        <span>VMESS ✦</span>
+        <span>TROJAN ✦</span>
+        <span>Shadowsocks ✦</span>
+        <span>Hysteria2 ✦</span>
+        <span>TUIC ✦</span>
+        <span>WireGuard ✦</span>
+        <span>VLESS ✦</span>
+        <span>VMESS ✦</span>
+        <span>TROJAN ✦</span>
+        <span>Shadowsocks ✦</span>
+        <span>Hysteria2 ✦</span>
+        <span>TUIC ✦</span>
+        <span>WireGuard ✦</span>
+      </div>
+    </div>
+    <section class="wrap sec" id="plans">
+      <div class="sh">
+        <h2>Четыре подписки</h2>
+        <p>Нажми на кнопку — ссылка окажется в буфере обмена. Останется вставить её в приложение.</p>
+      </div>
+      <div class="plans" id="grid">
+        <article class="plan" style="--c:var(--ice)"><span class="tag">Основная</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
+            </svg></div>
+          <h3>NOVA VPN</h3>
+          <p>Основная подписка для Happ. Список серверов обновляется автоматически.</p>
+          <ul>
+            <li>Прямая ссылка на подписку</li>
+            <li>Добавление по URL</li>
+            <li>Хороший вариант для старта</li>
+          </ul><button class="btn" type="button" data-copy="standard">Скопировать ссылку</button>
+        </article>
+        <article class="plan rec" style="--c:var(--gold)"><span class="tag">Рекомендуем</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 4 14h7l-1 8 10-12h-7z" />
+            </svg></div>
+          <h3>AUTO</h3>
+          <p>Автоматическая подписка с отдельным адресом на каждый день и автообновлением.</p>
+          <ul>
+            <li>Отдельная AUTO-ссылка</li>
+            <li>Автообновление серверов</li>
+            <li>Импорт по прямому URL</li>
+          </ul><button class="btn" type="button" data-copy="auto">Скопировать ссылку</button>
+        </article>
+        <article class="plan" style="--c:var(--berry)"><span class="tag">Спецрежим</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
+            </svg></div>
+          <h3>BS AUTO</h3>
+          <p>Отдельная подписка со своей конфигурацией и отдельным профилем.</p>
+          <ul>
+            <li>Отдельная BS AUTO-ссылка</li>
+            <li>Своя конфигурация</li>
+            <li>Отдельный профиль</li>
+          </ul><button class="btn" type="button" data-copy="bsAuto">Скопировать ссылку</button>
+        </article>
+        <article class="plan" style="--c:var(--mint)"><span class="tag">Ручной список</span>
+          <div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6" />
+            </svg></div>
+          <h3>NOVA VPN BS</h3>
+          <p>Ручной список серверов. Обновляется каждый час, автоподключение выключено.</p>
+          <ul>
+            <li>До 300 уникальных серверов</li>
+            <li>Обновление раз в час</li>
+            <li>Выбираешь сервер сам</li>
+          </ul><button class="btn" type="button" data-copy="bs">Скопировать ссылку</button>
+        </article>
+      </div>
+      <noscript>
+        <p class="foot">Для копирования ссылок нужен включённый JavaScript.</p>
+      </noscript>
+      <p class="foot">Доступность серверов зависит от сети и текущих условий подключения.</p>
+    </section>
+
+    <section class="wrap sec">
+      <div class="sh">
+        <h2>Сравнение подписок</h2>
+      </div>
+      <div class="cmp">
+        <table>
+          <tr>
+            <th>Параметр</th>
+            <th>NOVA VPN</th>
+            <th>AUTO</th>
+            <th>BS AUTO</th>
+            <th>NOVA BS</th>
+          </tr>
+          <tr>
+            <td>Обновление</td>
+            <td>Авто</td>
+            <td>Авто</td>
+            <td>Авто</td>
+            <td>Раз в час</td>
+          </tr>
+          <tr>
+            <td>Отдельный профиль</td>
+            <td>—</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Ручной выбор</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Импорт по URL</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+            <td>✓</td>
+          </tr>
+          <tr>
+            <td>Для чего</td>
+            <td>Первый запуск</td>
+            <td>Каждый день</td>
+            <td>Особые задачи</td>
+            <td>Свой выбор</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+    <section class="wrap sec">
+      <div class="showcase">
+        <div class="sh">
+          <h2>Всё помещается в телефоне</h2>
+          <p>Скопируй ссылку здесь, вставь её в Happ, и подписка появится в приложении вместе со списком серверов.</p>
+        </div>
+        <div>
+          <svg class="phone" viewBox="0 0 260 500" role="img" aria-label="Пример: подписки NOVA на телефоне">
+            <rect x="4" y="4" width="252" height="492" rx="42" fill="#05070d" stroke="#8fd3ff" stroke-width="3" />
+            <rect x="90" y="18" width="80" height="22" rx="11" fill="#000" />
+            <text x="130" y="86" text-anchor="middle" fill="#f2cf87" font-family="Georgia,serif" font-size="30">NOVA</text>
+            <circle class="ring" cx="130" cy="180" r="60" fill="none" stroke="#6fe3b0" stroke-width="3" />
+            <circle cx="130" cy="180" r="60" fill="#0c2a24" stroke="#6fe3b0" stroke-width="4" />
+            <path d="M130 148v30M112 160a28 28 0 1 0 36 0" fill="none" stroke="#6fe3b0" stroke-width="6" stroke-linecap="round" />
+            <rect x="28" y="276" width="204" height="38" rx="12" fill="#0e1524" />
+            <circle cx="48" cy="295" r="6.0" fill="#f2cf87" class="tw0" />
+            <text x="66" y="300" fill="#f3f6fc" font-family="Arial" font-size="13">AUTO</text>
+            <rect x="28" y="324" width="204" height="38" rx="12" fill="#0e1524" />
+            <circle cx="48" cy="343" r="6.0" fill="#ff5d78" class="tw1" />
+            <text x="66" y="348" fill="#f3f6fc" font-family="Arial" font-size="13">BS AUTO</text>
+            <rect x="28" y="372" width="204" height="38" rx="12" fill="#0e1524" />
+            <circle cx="48" cy="391" r="6.0" fill="#6fe3b0" class="tw2" />
+            <text x="66" y="396" fill="#f3f6fc" font-family="Arial" font-size="13">NOVA VPN BS</text>
+            <rect x="28" y="420" width="204" height="38" rx="12" fill="#0e1524" />
+            <circle cx="48" cy="439" r="6.0" fill="#8fd3ff" class="tw0" />
+            <text x="66" y="444" fill="#f3f6fc" font-family="Arial" font-size="13">NOVA VPN</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="wrap sec" id="connect">
+      <div class="sh">
+        <h2>Как подключиться</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <div><b>Выбери</b>
+            <p>NOVA VPN, AUTO, BS AUTO или NOVA VPN BS.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div><b>Скопируй</b>
+            <p>Нажми кнопку — ссылка сразу в буфере обмена.</p>
+          </div>
+        </li>
+        <li class="step">
+          <div><b>Вставь в Happ</b>
+            <p>Добавь подписку по URL и обнови её.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="row os">
+        <a class="btn ghost sm" href="https://github.com/Happ-proxy/happ-android/releases/latest" target="_blank" rel="noopener">Happ для Android</a>
+        <a class="btn ghost sm" href="https://apps.apple.com/app/id6504287215" target="_blank" rel="noopener">Happ для iPhone</a>
+        <a class="btn ghost sm" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank" rel="noopener">Happ для ПК</a>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="servers">
+      <div class="sh">
+        <h2>Серверы прямо сейчас</h2>
+        <p>Выбери список и нажми на сервер — скопируется только он. Повторное нажатие на вкладку обновляет список.</p>
+      </div>
+      <div class="box">
+        <div class="tabs" id="tabs"><button class="btn ghost sm" type="button" style="--c:var(--ice)" data-l="standard" aria-pressed="false">NOVA VPN</button><button class="btn ghost sm" type="button" style="--c:var(--gold)" data-l="auto" aria-pressed="false">AUTO</button><button class="btn ghost sm" type="button" style="--c:var(--berry)" data-l="bsAuto" aria-pressed="false">BS AUTO</button><button class="btn ghost sm" type="button" style="--c:var(--mint)" data-l="bs" aria-pressed="false">NOVA VPN BS</button></div>
+        <input id="q" type="search" placeholder="Поиск по названию или протоколу" aria-label="Поиск сервера" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="chips" id="chips" hidden></div>
+        <p id="info" role="status">Выбери список выше.</p>
+        <div id="list"></div>
+        <button class="btn ghost" type="button" id="more" hidden>Показать ещё</button>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="faq">
+      <div class="sh">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Что делает кнопка «Скопировать»?</summary>
+          <p>Копирует адрес выбранной подписки в буфер обмена. Открой Happ, выбери добавление подписки по URL и вставь адрес. Сам сайт VPN не подключает.</p>
+        </details>
+        <details>
+          <summary>Копирование не сработало</summary>
+          <p>Под кнопкой появится ссылка: выдели её и скопируй вручную. Браузер может блокировать автокопирование, если сайт открыт не по HTTPS.</p>
+        </details>
+        <details>
+          <summary>Чем отличаются подписки?</summary>
+          <p>NOVA VPN — основная подписка для Happ. AUTO — на каждый день, с автообновлением. BS AUTO — отдельный профиль со своей конфигурацией. NOVA VPN BS — ручной список до 300 серверов, обновляется раз в час.</p>
+        </details>
+        <details>
+          <summary>Насколько это безопасно?</summary>
+          <p>Серверы принадлежат сторонним владельцам и берутся из открытых источников. Мы не можем гарантировать, что они не ведут логи. Не используй их для банков и важных аккаунтов и не открывай сайты без HTTPS.</p>
+        </details>
+      </div>
+    </section>
+    <section class="wrap sec">
+      <div class="greet">
+        <div>
+          <svg viewBox="0 0 300 300" role="img" aria-label="Новогодняя ёлка">
+            <rect x="134" y="250" width="32" height="34" rx="4" fill="#6b4423" />
+            <path d="M150 90L40 255H260Z" fill="#0f6b4f" />
+            <path d="M150 58L64 190H236Z" fill="#137e5d" />
+            <path d="M150 32L88 128H212Z" fill="#18956d" />
+            <path d="M112 108Q150 132 196 104" fill="none" stroke="#f2cf87" stroke-width="3" stroke-linecap="round" />
+            <path d="M90 172Q150 200 222 160" fill="none" stroke="#f2cf87" stroke-width="3" stroke-linecap="round" />
+            <path d="M66 234Q150 262 244 220" fill="none" stroke="#f2cf87" stroke-width="3" stroke-linecap="round" />
+            <circle cx="163" cy="117" r="5.4" fill="#ffd98a" class="tw0" />
+            <circle cx="145" cy="107" r="4.3" fill="#8fd3ff" class="tw1" />
+            <circle cx="109" cy="177" r="4.5" fill="#ff6b80" class="tw2" />
+            <circle cx="154" cy="194" r="3.6" fill="#6fe3b0" class="tw0" />
+            <circle cx="139" cy="81" r="5.2" fill="#ffd98a" class="tw1" />
+            <circle cx="143" cy="144" r="5.3" fill="#8fd3ff" class="tw2" />
+            <circle cx="127" cy="201" r="4.4" fill="#ff6b80" class="tw0" />
+            <circle cx="175" cy="146" r="4.9" fill="#6fe3b0" class="tw1" />
+            <circle cx="144" cy="90" r="3.8" fill="#ffd98a" class="tw2" />
+            <circle cx="149" cy="69" r="4.4" fill="#8fd3ff" class="tw0" />
+            <circle cx="191" cy="222" r="4.1" fill="#ff6b80" class="tw1" />
+            <circle cx="143" cy="78" r="5.4" fill="#6fe3b0" class="tw2" />
+            <circle cx="161" cy="74" r="3.6" fill="#ffd98a" class="tw0" />
+            <circle cx="118" cy="165" r="4.3" fill="#8fd3ff" class="tw1" />
+            <circle cx="172" cy="164" r="4.2" fill="#ff6b80" class="tw2" />
+            <circle cx="150" cy="83" r="4.7" fill="#6fe3b0" class="tw0" />
+            <circle cx="194" cy="197" r="3.2" fill="#ffd98a" class="tw1" />
+            <circle cx="160" cy="105" r="4.3" fill="#8fd3ff" class="tw2" />
+            <circle cx="116" cy="170" r="4.2" fill="#ff6b80" class="tw0" />
+            <circle cx="158" cy="77" r="3.6" fill="#6fe3b0" class="tw1" />
+            <circle cx="136" cy="83" r="4.3" fill="#ffd98a" class="tw2" />
+            <circle cx="230" cy="243" r="3.4" fill="#8fd3ff" class="tw0" />
+            <circle cx="170" cy="106" r="3.3" fill="#ff6b80" class="tw1" />
+            <circle cx="165" cy="113" r="4.7" fill="#6fe3b0" class="tw2" />
+            <circle cx="165" cy="114" r="5.0" fill="#ffd98a" class="tw0" />
+            <circle cx="213" cy="240" r="5.3" fill="#8fd3ff" class="tw1" />
+            <circle cx="125" cy="188" r="3.7" fill="#ff6b80" class="tw2" />
+            <circle cx="158" cy="243" r="5.1" fill="#6fe3b0" class="tw0" />
+            <circle cx="73" cy="247" r="4.2" fill="#ffd98a" class="tw1" />
+            <circle cx="174" cy="190" r="4.4" fill="#8fd3ff" class="tw2" />
+            <circle cx="142" cy="122" r="3.7" fill="#ff6b80" class="tw0" />
+            <circle cx="205" cy="217" r="3.5" fill="#6fe3b0" class="tw1" />
+            <circle cx="155" cy="121" r="4.8" fill="#ffd98a" class="tw2" />
+            <circle cx="227" cy="242" r="3.2" fill="#8fd3ff" class="tw0" />
+            <circle cx="187" cy="188" r="5.3" fill="#ff6b80" class="tw1" />
+            <circle cx="131" cy="91" r="4.7" fill="#6fe3b0" class="tw2" />
+            <circle cx="212" cy="222" r="4.4" fill="#ffd98a" class="tw0" />
+            <circle cx="155" cy="187" r="5.1" fill="#8fd3ff" class="tw1" />
+            <circle cx="160" cy="166" r="5.5" fill="#ff6b80" class="tw2" />
+            <circle cx="158" cy="190" r="5.4" fill="#6fe3b0" class="tw0" />
+            <circle cx="104" cy="231" r="4.1" fill="#ffd98a" class="tw1" />
+            <circle cx="153" cy="126" r="4.4" fill="#8fd3ff" class="tw2" />
+            <circle cx="155" cy="120" r="3.1" fill="#ff6b80" class="tw0" />
+            <circle cx="176" cy="196" r="5.3" fill="#6fe3b0" class="tw1" />
+            <circle cx="107" cy="164" r="4.3" fill="#ffd98a" class="tw2" />
+            <circle cx="106" cy="180" r="4.7" fill="#8fd3ff" class="tw0" />
+            <path d="M150 8l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#ffe29a" />
+          </svg>
+        </div>
+        <div>
+          <h2>Пусть 2027 год будет ярким</h2>
+          <p>Команда NOVA VPN желает спокойных вечеров, хороших новостей и людей рядом, с которыми тепло даже в мороз.</p>
+          <p>Спасибо, что остаёшься с нами.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <svg class="land" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="129" cy="81" r="0.5" fill="#fff" class="tw0" />
+    <circle cx="386" cy="71" r="1.6" fill="#fff" />
+    <circle cx="220" cy="33" r="1.2" fill="#fff" />
+    <circle cx="332" cy="118" r="0.6" fill="#fff" />
+    <circle cx="792" cy="54" r="0.8" fill="#fff" />
+    <circle cx="901" cy="159" r="1.5" fill="#fff" class="tw2" />
+    <circle cx="510" cy="41" r="1.4" fill="#fff" />
+    <circle cx="405" cy="61" r="0.8" fill="#fff" />
+    <circle cx="544" cy="31" r="1.4" fill="#fff" />
+    <circle cx="448" cy="126" r="0.9" fill="#fff" />
+    <circle cx="1011" cy="131" r="1.6" fill="#fff" class="tw1" />
+    <circle cx="1032" cy="14" r="1.1" fill="#fff" />
+    <circle cx="630" cy="49" r="1.7" fill="#fff" />
+    <circle cx="497" cy="98" r="1.4" fill="#fff" />
+    <circle cx="327" cy="15" r="1.5" fill="#fff" />
+    <circle cx="734" cy="128" r="1.1" fill="#fff" class="tw0" />
+    <circle cx="81" cy="42" r="0.5" fill="#fff" />
+    <circle cx="363" cy="108" r="1.1" fill="#fff" />
+    <circle cx="108" cy="8" r="1.3" fill="#fff" />
+    <circle cx="732" cy="59" r="0.5" fill="#fff" />
+    <circle cx="34" cy="108" r="1.3" fill="#fff" class="tw2" />
+    <circle cx="615" cy="87" r="1.5" fill="#fff" />
+    <circle cx="555" cy="140" r="1.0" fill="#fff" />
+    <circle cx="222" cy="83" r="0.8" fill="#fff" />
+    <circle cx="30" cy="120" r="0.8" fill="#fff" />
+    <circle cx="767" cy="101" r="0.7" fill="#fff" class="tw1" />
+    <circle cx="433" cy="113" r="0.8" fill="#fff" />
+    <circle cx="941" cy="55" r="1.0" fill="#fff" />
+    <circle cx="801" cy="77" r="1.7" fill="#fff" />
+    <circle cx="1184" cy="121" r="1.0" fill="#fff" />
+    <circle cx="1136" cy="44" r="1.2" fill="#fff" class="tw0" />
+    <circle cx="493" cy="112" r="1.5" fill="#fff" />
+    <circle cx="890" cy="81" r="1.3" fill="#fff" />
+    <circle cx="1001" cy="146" r="0.7" fill="#fff" />
+    <circle cx="708" cy="38" r="0.9" fill="#fff" />
+    <circle cx="699" cy="105" r="0.8" fill="#fff" class="tw2" />
+    <circle cx="351" cy="48" r="1.5" fill="#fff" />
+    <circle cx="123" cy="45" r="0.6" fill="#fff" />
+    <circle cx="559" cy="130" r="0.7" fill="#fff" />
+    <circle cx="482" cy="100" r="0.9" fill="#fff" />
+    <circle cx="1046" cy="92" r="0.6" fill="#fff" class="tw1" />
+    <circle cx="100" cy="163" r="0.8" fill="#fff" />
+    <circle cx="81" cy="36" r="1.0" fill="#fff" />
+    <circle cx="675" cy="112" r="0.7" fill="#fff" />
+    <circle cx="738" cy="112" r="1.7" fill="#fff" />
+    <circle cx="1028" cy="67" r="1.5" fill="#fff" class="tw0" />
+    <circle cx="840" cy="34" r="1.2" fill="#fff" />
+    <circle cx="1115" cy="87" r="0.7" fill="#fff" />
+    <circle cx="917" cy="19" r="1.1" fill="#fff" />
+    <circle cx="845" cy="16" r="0.7" fill="#fff" />
+    <circle cx="221" cy="98" r="1.4" fill="#fff" class="tw2" />
+    <circle cx="624" cy="86" r="1.0" fill="#fff" />
+    <circle cx="1122" cy="87" r="1.1" fill="#fff" />
+    <circle cx="71" cy="140" r="1.6" fill="#fff" />
+    <circle cx="204" cy="84" r="1.3" fill="#fff" />
+    <circle cx="111" cy="121" r="1.2" fill="#fff" class="tw1" />
+    <circle cx="354" cy="89" r="0.6" fill="#fff" />
+    <circle cx="1162" cy="98" r="1.1" fill="#fff" />
+    <circle cx="20" cy="31" r="1.4" fill="#fff" />
+    <circle cx="681" cy="78" r="1.6" fill="#fff" />
+    <circle cx="60" cy="36" r="1.0" fill="#fff" class="tw0" />
+    <circle cx="193" cy="100" r="0.8" fill="#fff" />
+    <circle cx="306" cy="75" r="1.5" fill="#fff" />
+    <circle cx="726" cy="48" r="1.3" fill="#fff" />
+    <circle cx="353" cy="31" r="1.6" fill="#fff" />
+    <circle cx="759" cy="152" r="0.6" fill="#fff" class="tw2" />
+    <circle cx="1084" cy="32" r="1.3" fill="#fff" />
+    <circle cx="964" cy="89" r="1.3" fill="#fff" />
+    <circle cx="634" cy="129" r="0.8" fill="#fff" />
+    <circle cx="217" cy="83" r="1.4" fill="#fff" />
+    <circle cx="239" cy="110" r="1.4" fill="#fff" class="tw1" />
+    <circle cx="1012" cy="132" r="1.4" fill="#fff" />
+    <circle cx="441" cy="15" r="0.8" fill="#fff" />
+    <circle cx="550" cy="77" r="0.9" fill="#fff" />
+    <circle cx="876" cy="71" r="1.1" fill="#fff" />
+    <circle cx="1142" cy="79" r="1.0" fill="#fff" class="tw0" />
+    <circle cx="583" cy="49" r="0.9" fill="#fff" />
+    <circle cx="707" cy="116" r="0.5" fill="#fff" />
+    <circle cx="1093" cy="77" r="1.0" fill="#fff" />
+    <circle cx="789" cy="37" r="1.4" fill="#fff" />
+    <circle cx="1156" cy="5" r="0.6" fill="#fff" class="tw2" />
+    <circle cx="1141" cy="54" r="1.3" fill="#fff" />
+    <circle cx="954" cy="70" r="1.5" fill="#fff" />
+    <circle cx="1080" cy="55" r="1.0" fill="#fff" />
+    <circle cx="440" cy="95" r="1.0" fill="#fff" />
+    <circle cx="474" cy="157" r="1.5" fill="#fff" class="tw1" />
+    <circle cx="851" cy="11" r="0.7" fill="#fff" />
+    <circle cx="597" cy="113" r="0.6" fill="#fff" />
+    <circle cx="442" cy="105" r="1.6" fill="#fff" />
+    <circle cx="964" cy="87" r="1.0" fill="#fff" />
+    <circle cx="971" cy="20" r="0.6" fill="#fff" class="tw0" />
+    <circle cx="672" cy="33" r="0.8" fill="#fff" />
+    <circle cx="815" cy="23" r="1.2" fill="#fff" />
+    <circle cx="121" cy="103" r="1.0" fill="#fff" />
+    <circle cx="1199" cy="5" r="1.1" fill="#fff" />
+    <circle cx="1004" cy="118" r="1.5" fill="#fff" class="tw2" />
+    <circle cx="921" cy="76" r="1.7" fill="#fff" />
+    <circle cx="1068" cy="157" r="1.1" fill="#fff" />
+    <circle cx="585" cy="151" r="1.2" fill="#fff" />
+    <circle cx="520" cy="160" r="1.7" fill="#fff" />
+    <circle cx="556" cy="90" r="1.4" fill="#fff" class="tw1" />
+    <circle cx="820" cy="152" r="1.5" fill="#fff" />
+    <circle cx="1101" cy="136" r="1.7" fill="#fff" />
+    <circle cx="230" cy="99" r="1.5" fill="#fff" />
+    <circle cx="463" cy="86" r="1.5" fill="#fff" />
+    <circle cx="378" cy="164" r="1.2" fill="#fff" class="tw0" />
+    <circle cx="188" cy="109" r="1.1" fill="#fff" />
+    <circle cx="1187" cy="166" r="0.8" fill="#fff" />
+    <circle cx="743" cy="166" r="1.5" fill="#fff" />
+    <circle cx="1129" cy="82" r="1.4" fill="#fff" />
+    <circle cx="460" cy="88" r="1.2" fill="#fff" class="tw2" />
+    <circle cx="17" cy="85" r="1.2" fill="#fff" />
+    <circle cx="237" cy="8" r="0.5" fill="#fff" />
+    <circle cx="464" cy="100" r="1.2" fill="#fff" />
+    <circle cx="1062" cy="166" r="1.1" fill="#fff" />
+    <circle cx="1140" cy="29" r="1.5" fill="#fff" class="tw1" />
+    <circle cx="325" cy="43" r="0.8" fill="#fff" />
+    <circle cx="93" cy="143" r="0.7" fill="#fff" />
+    <circle cx="391" cy="167" r="1.6" fill="#fff" />
+    <circle cx="487" cy="66" r="1.1" fill="#fff" />
+    <circle cx="381" cy="108" r="1.2" fill="#fff" class="tw0" />
+    <circle cx="792" cy="125" r="1.7" fill="#fff" />
+    <circle cx="782" cy="91" r="1.1" fill="#fff" />
+    <circle cx="22" cy="125" r="1.3" fill="#fff" />
+    <circle cx="813" cy="27" r="1.3" fill="#fff" />
+    <circle cx="209" cy="51" r="0.7" fill="#fff" class="tw2" />
+    <circle cx="419" cy="115" r="0.9" fill="#fff" />
+    <circle cx="246" cy="11" r="1.3" fill="#fff" />
+    <circle cx="715" cy="44" r="1.4" fill="#fff" />
+    <circle cx="39" cy="16" r="1.6" fill="#fff" />
+    <circle cx="978" cy="27" r="1.0" fill="#fff" class="tw1" />
+    <circle cx="368" cy="57" r="1.1" fill="#fff" />
+    <circle cx="749" cy="142" r="1.0" fill="#fff" />
+    <circle cx="1069" cy="17" r="1.6" fill="#fff" />
+    <circle cx="574" cy="152" r="1.1" fill="#fff" />
+    <circle cx="357" cy="46" r="1.7" fill="#fff" class="tw0" />
+    <circle cx="683" cy="71" r="1.6" fill="#fff" />
+    <circle cx="1076" cy="19" r="0.9" fill="#fff" />
+    <circle cx="739" cy="69" r="1.0" fill="#fff" />
+    <circle cx="601" cy="124" r="1.1" fill="#fff" />
+    <circle cx="471" cy="113" r="0.5" fill="#fff" class="tw2" />
+    <circle cx="10" cy="14" r="1.3" fill="#fff" />
+    <circle cx="1173" cy="166" r="1.4" fill="#fff" />
+    <circle cx="223" cy="89" r="0.5" fill="#fff" />
+    <circle cx="647" cy="159" r="1.3" fill="#fff" />
+    <circle cx="91" cy="58" r="1.4" fill="#fff" class="tw1" />
+    <circle cx="633" cy="61" r="1.6" fill="#fff" />
+    <circle cx="595" cy="57" r="0.8" fill="#fff" />
+    <circle cx="412" cy="167" r="1.5" fill="#fff" />
+    <circle cx="391" cy="78" r="1.6" fill="#fff" />
+    <circle cx="489" cy="54" r="1.5" fill="#fff" class="tw0" />
+    <circle cx="739" cy="45" r="0.8" fill="#fff" />
+    <circle cx="493" cy="150" r="1.6" fill="#fff" />
+    <circle cx="1103" cy="41" r="1.3" fill="#fff" />
+    <circle cx="793" cy="24" r="0.9" fill="#fff" />
+    <circle cx="233" cy="81" r="0.7" fill="#fff" class="tw2" />
+    <circle cx="891" cy="22" r="1.1" fill="#fff" />
+    <circle cx="605" cy="43" r="0.6" fill="#fff" />
+    <circle cx="960" cy="52" r="1.3" fill="#fff" />
+    <circle cx="578" cy="134" r="0.9" fill="#fff" />
+    <circle cx="1195" cy="55" r="1.0" fill="#fff" class="tw1" />
+    <circle cx="668" cy="93" r="0.8" fill="#fff" />
+    <circle cx="1087" cy="95" r="1.3" fill="#fff" />
+    <circle cx="592" cy="83" r="1.2" fill="#fff" />
+    <circle cx="317" cy="11" r="1.2" fill="#fff" />
+    <circle cx="754" cy="145" r="1.4" fill="#fff" class="tw0" />
+    <circle cx="78" cy="27" r="1.2" fill="#fff" />
+    <circle cx="1147" cy="33" r="1.4" fill="#fff" />
+    <circle cx="388" cy="72" r="0.5" fill="#fff" />
+    <circle cx="255" cy="57" r="0.8" fill="#fff" />
+    <circle cx="940" cy="66" r="28" fill="#fff3d2" />
+    <circle cx="953" cy="57" r="24" fill="#000" />
+    <path d="M0 230L140 110L260 200L400 90L560 215L720 120L880 210L1030 100L1200 220V300H0Z" fill="#0b2146" />
+    <path d="M400 90L432 116L400 108L372 114ZM1030 100L1062 125L1030 118L1000 126ZM140 110L168 131L140 126L116 131Z" fill="#dcecff" />
+    <path d="M0 250Q200 190 420 240T840 232T1200 236V300H0Z" fill="#10305f" />
+    <path d="M1069 203L1079 222H1074L1083 236H1077L1085 250H1053L1061 236H1055L1064 222H1059Z" fill="#071a36" />
+    <path d="M864 193L873 212H869L877 226H872L880 240H848L856 226H850L859 212H854Z" fill="#071a36" />
+    <path d="M574 194L585 216H579L590 232H583L592 249H555L564 232H558L568 216H562Z" fill="#071a36" />
+    <path d="M1184 191L1197 216H1190L1202 235H1195L1206 254H1162L1173 235H1165L1177 216H1171Z" fill="#071a36" />
+    <path d="M633 187L645 210H639L650 227H643L652 244H614L623 227H617L627 210H621Z" fill="#071a36" />
+    <path d="M717 186L727 204H722L730 218H725L733 232H702L710 218H704L713 204H708Z" fill="#071a36" />
+    <path d="M216 187L229 213H223L235 233H227L238 252H194L205 233H197L209 213H203Z" fill="#071a36" />
+    <path d="M407 192L416 208H412L419 221H414L421 233H393L400 221H395L403 208H399Z" fill="#071a36" />
+    <path d="M489 186L499 204H494L503 218H497L505 232H474L481 218H476L485 204H480Z" fill="#071a36" />
+    <path d="M228 206L235 221H232L239 233H234L241 245H214L221 233H216L224 221H220Z" fill="#071a36" />
+    <path d="M247 200L256 216H251L259 229H254L261 242H233L240 229H235L243 216H238Z" fill="#071a36" />
+    <path d="M816 173L828 196H822L833 214H826L836 231H796L806 214H799L810 196H804Z" fill="#071a36" />
+    <path d="M473 184L483 203H478L487 217H481L489 231H457L465 217H460L468 203H464Z" fill="#071a36" />
+    <path d="M296 188L308 211H302L313 228H306L316 246H276L286 228H279L290 211H284Z" fill="#071a36" />
+    <path d="M434 216L442 231H438L445 242H441L447 252H422L428 242H424L431 231H427Z" fill="#071a36" />
+    <path d="M690 207L698 224H694L702 236H697L704 249H676L683 236H678L686 224H681Z" fill="#071a36" />
+    <path d="M1147 209L1154 222H1150L1157 233H1152L1158 243H1135L1141 233H1136L1143 222H1139Z" fill="#071a36" />
+    <path d="M395 201L404 218H400L408 231H403L410 244H380L388 231H383L391 218H386Z" fill="#071a36" />
+    <path d="M305 206L314 223H310L318 236H313L320 249H290L298 236H292L301 223H296Z" fill="#071a36" />
+    <path d="M870 190L879 209H875L883 223H878L886 237H854L862 223H856L865 209H860Z" fill="#071a36" />
+    <path d="M724 174L735 197H729L740 215H733L743 232H704L714 215H707L718 197H712Z" fill="#071a36" />
+    <path d="M542 171L555 196H549L560 214H553L563 232H521L532 214H524L536 196H530Z" fill="#071a36" />
+    <path d="M647 165L661 190H654L666 210H658L669 229H625L636 210H629L641 190H634Z" fill="#071a36" />
+    <path d="M148 189L158 209H153L162 224H156L165 239H130L139 224H133L142 209H137Z" fill="#071a36" />
+    <path d="M64 206L73 223H68L76 235H71L78 248H49L57 235H52L60 223H55Z" fill="#071a36" />
+    <path d="M657 191L668 212H663L672 227H666L675 243H640L649 227H642L652 212H647Z" fill="#071a36" />
+    <path d="M322 187L333 207H327L337 223H331L340 239H304L313 223H307L317 207H311Z" fill="#071a36" />
+    <path d="M235 185L248 211H241L253 231H246L257 251H212L223 231H216L228 211H221Z" fill="#071a36" />
+    <path d="M1015 174L1028 198H1022L1033 216H1026L1036 234H995L1005 216H998L1009 198H1003Z" fill="#071a36" />
+    <path d="M257 207L266 223H261L269 236H264L271 248H244L251 236H246L253 223H249Z" fill="#071a36" />
+    <path d="M191 182L202 204H196L207 221H200L209 237H172L181 221H175L185 204H179Z" fill="#071a36" />
+    <path d="M828 192L836 206H832L839 217H835L841 228H816L822 217H818L825 206H821Z" fill="#071a36" />
+    <path d="M636 177L647 199H641L652 216H645L655 233H617L626 216H619L630 199H624Z" fill="#071a36" />
+    <path d="M227 212L235 228H231L239 240H234L241 253H213L220 240H215L222 228H218Z" fill="#071a36" />
+    <path d="M42 181L52 201H47L57 217H50L59 232H24L33 217H27L37 201H31Z" fill="#071a36" />
+    <path d="M513 189L526 213H519L531 231H523L534 250H492L503 231H496L507 213H501Z" fill="#071a36" />
+    <path d="M339 220L346 234H343L349 244H345L351 255H327L333 244H329L336 234H332Z" fill="#071a36" />
+    <path d="M666 186L676 204H671L679 218H674L682 231H651L659 218H653L662 204H657Z" fill="#071a36" />
+    <path d="M436 206L443 219H440L446 230H442L448 240H425L430 230H426L433 219H429Z" fill="#071a36" />
+    <path d="M490 199L499 217H494L503 231H498L505 245H474L482 231H477L485 217H481Z" fill="#071a36" />
+    <path d="M566 181L576 202H571L581 217H574L583 233H548L557 217H551L560 202H555Z" fill="#071a36" />
+    <path d="M1136 201L1144 216H1140L1147 228H1143L1149 240H1123L1129 228H1125L1132 216H1128Z" fill="#071a36" />
+    <path d="M334 203L344 222H339L348 236H342L350 250H318L326 236H321L329 222H325Z" fill="#071a36" />
+    <path d="M1077 183L1087 201H1082L1091 215H1085L1093 230H1061L1069 215H1064L1073 201H1068Z" fill="#071a36" />
+    <path d="M852 164L866 191H859L871 211H863L875 230H830L841 211H833L846 191H839Z" fill="#071a36" />
+    <path d="M954 183L964 204H959L969 219H962L971 235H936L945 219H938L948 204H943Z" fill="#071a36" />
+    <path d="M380 171L393 196H386L398 215H390L401 234H358L369 215H362L373 196H367Z" fill="#071a36" />
+    <path d="M116 200L125 217H121L129 229H124L131 242H102L109 229H104L112 217H108Z" fill="#071a36" />
+    <path d="M858 196L865 209H861L868 220H864L870 230H846L852 220H848L854 209H851Z" fill="#071a36" />
+    <path d="M231 188L244 213H238L250 232H242L253 251H210L220 232H213L225 213H218Z" fill="#071a36" />
+    <path d="M177 209L184 222H181L187 233H183L189 243H165L171 233H167L174 222H170Z" fill="#071a36" />
+    <path d="M376 199L387 220H381L391 236H385L394 252H358L367 236H361L371 220H365Z" fill="#071a36" />
+    <path d="M804 198L814 217H809L818 232H812L820 246H787L795 232H790L799 217H794Z" fill="#071a36" />
+    <path d="M224 204L234 223H229L238 238H232L241 252H208L216 238H210L219 223H214Z" fill="#071a36" />
+    <path d="M1101 200L1110 219H1105L1114 232H1108L1116 246H1085L1093 232H1087L1096 219H1091Z" fill="#071a36" />
+    <path d="M48 180L58 199H53L62 214H56L65 228H32L40 214H34L43 199H38Z" fill="#071a36" />
+    <path d="M601 198L608 212H604L611 223H607L613 233H589L595 223H591L597 212H594Z" fill="#071a36" />
+    <path d="M317 191L326 209H322L330 222H325L332 235H302L310 222H304L313 209H308Z" fill="#071a36" />
+    <path d="M488 189L499 209H493L503 224H497L505 239H471L480 224H474L483 209H478Z" fill="#071a36" />
+    <path d="M142 178L155 204H148L160 223H153L164 242H120L131 223H123L135 204H129Z" fill="#071a36" />
+    <path d="M938 209L946 225H942L949 237H945L951 249H924L931 237H926L934 225H930Z" fill="#071a36" />
+    <path d="M1059 207L1066 221H1062L1069 232H1065L1071 242H1047L1053 232H1049L1055 221H1052Z" fill="#071a36" />
+    <path d="M1184 200L1192 216H1188L1195 227H1190L1197 239H1171L1177 227H1173L1180 216H1176Z" fill="#071a36" />
+    <path d="M922 189L932 208H927L936 222H931L939 236H906L914 222H909L918 208H913Z" fill="#071a36" />
+    <path d="M329 177L340 199H335L345 215H338L348 232H310L320 215H313L323 199H318Z" fill="#071a36" />
+    <path d="M794 173L808 199H801L813 219H805L817 238H772L783 219H776L788 199H781Z" fill="#071a36" />
+    <path d="M454 191L462 207H458L466 220H461L468 232H440L447 220H442L450 207H446Z" fill="#071a36" />
+    <path d="M256 217L263 231H259L266 242H262L268 253H243L250 242H245L252 231H248Z" fill="#071a36" />
+    <path d="M86 176L98 201H92L104 219H96L107 238H65L75 219H68L79 201H73Z" fill="#071a36" />
+    <path d="M443 178L456 203H449L461 222H454L464 241H422L432 222H425L437 203H430Z" fill="#071a36" />
+    <path d="M0 270Q250 232 520 262T1000 254T1200 262V300H0Z" fill="#e8f3ff" />
+    <rect x="150" y="232" width="62" height="38" fill="#3b2418" />
+    <path d="M141 232L181 204L221 232Z" fill="#f4f9ff" />
+    <rect class="win" x="159" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect class="win" x="190" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect x="390" y="232" width="62" height="38" fill="#3b2418" />
+    <path d="M381 232L421 204L461 232Z" fill="#f4f9ff" />
+    <rect class="win" x="399" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect class="win" x="430" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect x="640" y="232" width="62" height="38" fill="#3b2418" />
+    <path d="M631 232L671 204L711 232Z" fill="#f4f9ff" />
+    <rect class="win" x="649" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect class="win" x="680" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect x="860" y="232" width="62" height="38" fill="#3b2418" />
+    <path d="M851 232L891 204L931 232Z" fill="#f4f9ff" />
+    <rect class="win" x="869" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect class="win" x="900" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect x="1080" y="232" width="62" height="38" fill="#3b2418" />
+    <path d="M1071 232L1111 204L1151 232Z" fill="#f4f9ff" />
+    <rect class="win" x="1089" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <rect class="win" x="1120" y="240" width="13" height="12" rx="2" fill="#ffd47a" />
+    <path d="M10 253L19 270H14L22 282H17L24 294H-3L3 282H-1L6 270H2Z" fill="#0a2a2f" />
+    <path d="M905 262L915 281H910L918 294H913L921 308H890L898 294H892L901 281H896Z" fill="#0a2a2f" />
+    <path d="M379 243L389 263H384L393 278H387L396 293H362L370 278H364L374 263H369Z" fill="#0a2a2f" />
+    <path d="M247 245L259 269H253L264 286H257L267 304H227L237 286H230L241 269H235Z" fill="#0a2a2f" />
+    <path d="M446 250L457 272H451L462 289H455L465 306H427L436 289H430L440 272H434Z" fill="#0a2a2f" />
+    <path d="M941 261L950 279H945L954 292H948L956 306H926L933 292H928L936 279H932Z" fill="#0a2a2f" />
+    <path d="M411 262L418 276H415L421 287H417L423 297H399L405 287H401L407 276H404Z" fill="#0a2a2f" />
+    <path d="M620 236L632 259H626L637 277H630L640 295H599L609 277H602L614 259H607Z" fill="#0a2a2f" />
+    <path d="M987 255L998 276H993L1002 292H996L1005 307H970L979 292H972L982 276H977Z" fill="#0a2a2f" />
+    <path d="M1086 232L1098 256H1092L1104 274H1096L1107 293H1065L1076 274H1068L1080 256H1074Z" fill="#0a2a2f" />
+    <path d="M439 251L447 267H443L451 279H446L453 290H426L433 279H428L435 267H431Z" fill="#0a2a2f" />
+    <path d="M471 241L482 261H477L486 277H480L489 292H454L462 277H456L466 261H461Z" fill="#0a2a2f" />
+    <path d="M344 272L352 286H348L355 297H350L356 307H332L338 297H334L341 286H337Z" fill="#0a2a2f" />
+    <path d="M569 245L579 265H574L583 280H577L586 295H552L561 280H555L564 265H559Z" fill="#0a2a2f" />
+    <path d="M10 258L18 274H14L22 286H17L24 298H-3L3 286H-1L6 274H2Z" fill="#0a2a2f" />
+    <path d="M102 254L112 275H107L116 290H110L119 305H84L93 290H87L96 275H91Z" fill="#0a2a2f" />
+    <path d="M604 243L614 263H609L618 277H612L620 292H587L595 277H590L599 263H594Z" fill="#0a2a2f" />
+    <path d="M148 255L157 273H153L161 286H156L163 299H133L141 286H135L144 273H139Z" fill="#0a2a2f" />
+    <path d="M295 258L303 274H299L306 286H302L308 298H281L288 286H283L291 274H286Z" fill="#0a2a2f" />
+    <path d="M311 256L320 275H316L324 288H319L326 302H295L303 288H298L306 275H302Z" fill="#0a2a2f" />
+    <path d="M980 244L992 265H986L996 282H990L999 298H962L971 282H965L975 265H969Z" fill="#0a2a2f" />
+    <path d="M774 246L784 265H779L788 280H783L791 294H758L766 280H760L769 265H764Z" fill="#0a2a2f" />
+    <path d="M838 250L847 267H843L851 280H845L853 293H823L831 280H826L834 267H829Z" fill="#0a2a2f" />
+    <path d="M1134 248L1147 272H1141L1152 290H1145L1155 308H1114L1124 290H1117L1128 272H1122Z" fill="#0a2a2f" />
+    <path d="M1 252L11 270H6L14 284H9L17 297H-13L-5 284H-11L-2 270H-7Z" fill="#0a2a2f" />
+    <path d="M260 243L269 262H264L273 276H268L276 290H244L252 276H246L255 262H250Z" fill="#0a2a2f" />
+    <path d="M677 245L687 266H682L692 282H685L694 297H659L668 282H662L671 266H666Z" fill="#0a2a2f" />
+    <path d="M985 256L993 271H989L996 283H992L998 294H973L979 283H974L982 271H978Z" fill="#0a2a2f" />
+    <path d="M303 271L311 286H307L314 297H309L316 309H290L297 297H292L299 286H296Z" fill="#0a2a2f" />
+    <path d="M975 240L987 264H981L992 282H985L995 300H954L964 282H957L968 264H962Z" fill="#0a2a2f" />
+    <path d="M847 239L858 262H853L863 279H856L866 296H827L837 279H830L841 262H835Z" fill="#0a2a2f" />
+    <path d="M929 240L941 263H935L946 281H939L949 299H909L919 281H912L923 263H917Z" fill="#0a2a2f" />
+    <path d="M339 264L346 277H342L349 288H345L350 298H327L333 288H329L335 277H332Z" fill="#0a2a2f" />
+    <path d="M1176 248L1185 267H1180L1189 280H1184L1191 294H1160L1168 280H1163L1171 267H1166Z" fill="#0a2a2f" />
+    <path d="M53 267L60 282H56L63 293H59L65 304H40L46 293H42L49 282H45Z" fill="#0a2a2f" />
+    <path d="M362 261L371 279H367L375 292H370L377 306H347L354 292H349L357 279H353Z" fill="#0a2a2f" />
+    <circle cx="1182" cy="2" r="1.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="218" cy="86" r="1.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="634" cy="261" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="1122" cy="29" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="406" cy="0" r="1.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="624" cy="199" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="583" cy="239" r="1.9" fill="#fff" fill-opacity=".7" />
+    <circle cx="505" cy="43" r="2.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="889" cy="11" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="1156" cy="226" r="1.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="933" cy="246" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="783" cy="95" r="1.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="1079" cy="73" r="1.8" fill="#fff" fill-opacity=".7" />
+    <circle cx="291" cy="145" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="347" cy="211" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="634" cy="264" r="1.9" fill="#fff" fill-opacity=".7" />
+    <circle cx="700" cy="179" r="1.8" fill="#fff" fill-opacity=".7" />
+    <circle cx="515" cy="97" r="1.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="941" cy="247" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="649" cy="181" r="1.9" fill="#fff" fill-opacity=".7" />
+    <circle cx="1162" cy="260" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="626" cy="146" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="471" cy="208" r="2.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="749" cy="132" r="1.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="110" cy="1" r="1.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="653" cy="63" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="487" cy="85" r="2.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="258" cy="250" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="327" cy="208" r="2.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="566" cy="220" r="2.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="719" cy="264" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="567" cy="270" r="1.7" fill="#fff" fill-opacity=".7" />
+    <circle cx="298" cy="73" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="230" cy="39" r="1.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="13" cy="85" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="1038" cy="215" r="1.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="205" cy="150" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="906" cy="212" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="834" cy="52" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="166" cy="19" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="426" cy="33" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="732" cy="115" r="1.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="398" cy="106" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="5" cy="229" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="1036" cy="224" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="242" cy="286" r="1.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="512" cy="23" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="992" cy="180" r="1.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="331" cy="105" r="1.7" fill="#fff" fill-opacity=".7" />
+    <circle cx="1080" cy="121" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="511" cy="253" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="1" cy="143" r="1.7" fill="#fff" fill-opacity=".7" />
+    <circle cx="629" cy="125" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="571" cy="62" r="1.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="1199" cy="74" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="308" cy="253" r="1.7" fill="#fff" fill-opacity=".7" />
+    <circle cx="24" cy="240" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="1180" cy="33" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="164" cy="199" r="1.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="694" cy="50" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="1001" cy="10" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="882" cy="156" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="497" cy="171" r="1.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="1172" cy="20" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="113" cy="6" r="1.9" fill="#fff" fill-opacity=".7" />
+    <circle cx="40" cy="285" r="2.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="1092" cy="33" r="1.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="137" cy="219" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="88" cy="171" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="155" cy="162" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="587" cy="230" r="2.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="700" cy="214" r="1.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="246" cy="67" r="1.6" fill="#fff" fill-opacity=".7" />
+    <circle cx="1029" cy="269" r="1.8" fill="#fff" fill-opacity=".7" />
+    <circle cx="124" cy="161" r="2.0" fill="#fff" fill-opacity=".7" />
+    <circle cx="292" cy="272" r="2.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="658" cy="192" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="834" cy="97" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="621" cy="171" r="2.1" fill="#fff" fill-opacity=".7" />
+    <circle cx="393" cy="35" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="612" cy="203" r="1.3" fill="#fff" fill-opacity=".7" />
+    <circle cx="332" cy="140" r="1.9" fill="#fff" fill-opacity=".7" />
+    <circle cx="643" cy="70" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="134" cy="164" r="2.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="1182" cy="180" r="2.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="518" cy="58" r="1.2" fill="#fff" fill-opacity=".7" />
+    <circle cx="262" cy="144" r="2.5" fill="#fff" fill-opacity=".7" />
+    <circle cx="33" cy="209" r="1.7" fill="#fff" fill-opacity=".7" />
+    <circle cx="434" cy="89" r="1.4" fill="#fff" fill-opacity=".7" />
+    <circle cx="89" cy="23" r="1.2" fill="#fff" fill-opacity=".7" />
+  </svg>
+  <footer>
+    <div class="wrap"><span>© <span id="y">2026</span> NOVA VPN</span><span>Создано для зимы и хорошего настроения</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = s => document.querySelector(s);
+      const G = 'https://raw.githubusercontent.com/novavpnfree/Nova-vpn/';
+      const IC = {
+        standard: 'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',
+        auto: 'M13 2 4 14h7l-1 8 10-12h-7z',
+        bsAuto: 'M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z',
+        bs: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4v6M9 14v6'
+      };
+      const P = [{
+          k: 'standard',
+          n: 'NOVA VPN',
+          t: 'Основная',
+          c: 'ice',
+          d: 'Основная подписка для Happ. Список серверов обновляется автоматически.',
+          f: ['Прямая ссылка на подписку', 'Добавление по URL', 'Хороший вариант для старта'],
+          u: G + 'main/happ.txt'
+        },
+        {
+          k: 'auto',
+          n: 'AUTO',
+          t: 'Рекомендуем',
+          c: 'gold',
+          rec: 1,
+          d: 'Автоматическая подписка с отдельным адресом на каждый день и автообновлением.',
+          f: ['Отдельная AUTO-ссылка', 'Автообновление серверов', 'Импорт по прямому URL'],
+          u: G + 'refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20AUTO%F0%9F%8E%84'
+        },
+        {
+          k: 'bsAuto',
+          n: 'BS AUTO',
+          t: 'Спецрежим',
+          c: 'berry',
+          d: 'Отдельная подписка со своей конфигурацией и отдельным профилем.',
+          f: ['Отдельная BS AUTO-ссылка', 'Своя конфигурация', 'Отдельный профиль'],
+          u: G + 'refs/heads/main/%F0%9F%8E%84NOVA%20VPN%20BS%20AUTO%F0%9F%8E%84'
+        },
+        {
+          k: 'bs',
+          n: 'NOVA VPN BS',
+          t: 'Ручной список',
+          c: 'mint',
+          d: 'Ручной список серверов. Обновляется каждый час, автоподключение выключено.',
+          f: ['До 300 уникальных серверов', 'Обновление раз в час', 'Выбираешь сервер сам'],
+          u: G + 'main/Nova%20vpn%20bs'
+        }
+      ];
+
+      /* тост и копирование */
+      const toast = $('#toast');
+      let tt;
+      const say = m => {
+        toast.textContent = m;
+        toast.classList.add('show');
+        clearTimeout(tt);
+        tt = setTimeout(() => toast.classList.remove('show'), 2400)
+      };
+      const copy = async t => {
+        try {
+          if (navigator.clipboard && isSecureContext) {
+            await navigator.clipboard.writeText(t);
+            return true
+          }
+        } catch (e) {}
+        const a = document.createElement('textarea');
+        a.value = t;
+        a.readOnly = true;
+        a.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.append(a);
+        a.select();
+        try {
+          a.setSelectionRange(0, t.length)
+        } catch (e) {}
+        let ok = false;
+        try {
+          ok = document.execCommand('copy')
+        } catch (e) {}
+        a.remove();
+        return ok
+      };
+      document.addEventListener('click', async e => {
+        const b = e.target.closest('[data-copy]');
+        if (!b || b.disabled) return;
+        const p = P.find(x => x.k === b.dataset.copy);
+        if (!p) return;
+        b.disabled = true;
+        const old = b.innerHTML;
+        if (await copy(p.u)) {
+          b.classList.add('done');
+          b.textContent = 'Скопировано';
+          say(p.n + ': ссылка скопирована');
+          if (navigator.vibrate) navigator.vibrate(12)
+        } else {
+          say('Не удалось скопировать — ссылка под кнопкой');
+          let f = b.nextElementSibling;
+          if (!f || !f.classList.contains('fb')) {
+            f = document.createElement('div');
+            f.className = 'fb';
+            b.after(f)
+          }
+          f.textContent = p.u;
+          getSelection().selectAllChildren(f)
+        }
+        setTimeout(() => {
+          b.disabled = false;
+          b.classList.remove('done');
+          b.innerHTML = old
+        }, 2200)
+      });
+
+      /* подсветка кнопки Happ под устройство */
+      const ua = navigator.userAgent,
+        isA = /Android/i.test(ua),
+        isI = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const osl = document.querySelectorAll('.os a')[isA ? 0 : isI ? 1 : 2];
+      if (osl) osl.classList.add('hl');
+
+      /* список серверов */
+      const list = $('#list'),
+        info = $('#info'),
+        chips = $('#chips'),
+        more = $('#more'),
+        q = $('#q'),
+        tabs = [...document.querySelectorAll('[data-l]')];
+      const RE = /^(vless|vmess|trojan|ss|ssr|hy2|hysteria2|tuic|wireguard|wg):\/\//i,
+        PN = {
+          hysteria2: 'HY2',
+          wireguard: 'WG'
+        };
+      const cache = {},
+        S = {
+          k: '',
+          items: [],
+          proto: 'all',
+          q: '',
+          n: 20
+        };
+      let seq = 0;
+      const el = (t, txt, c) => {
+        const e = document.createElement(t);
+        if (txt != null) e.textContent = txt;
+        if (c) e.className = c;
+        return e
+      };
+      const nameOf = u => {
+        const h = u.indexOf('#');
+        if (h > -1) {
+          let s = u.slice(h + 1);
+          try {
+            s = decodeURIComponent(s)
+          } catch (e) {}
+          s = s.trim();
+          if (s) return s
+        }
+        if (/^vmess:/i.test(u)) {
+          try {
+            const j = JSON.parse(atob(u.slice(8).split('?')[0]));
+            if (j.ps) return String(j.ps)
+          } catch (e) {}
+        }
+        try {
+          return new URL(u).hostname || 'Без названия'
+        } catch (e) {
+          return 'Без названия'
+        }
+      };
+      const parse = t => {
+        const pick = s => s.split(/\r?\n/).map(x => x.trim()).filter(x => RE.test(x));
+        let L = pick(t);
+        if (!L.length) {
+          try {
+            L = pick(atob(t.replace(/\s+/g, '')))
+          } catch (e) {}
+        }
+        const seen = new Set(),
+          out = [];
+        for (const u of L) {
+          const b = u.split('#')[0];
+          if (seen.has(b)) continue;
+          seen.add(b);
+          const p = u.split(':')[0].toLowerCase();
+          out.push({
+            u,
+            n: nameOf(u),
+            p: PN[p] || p.toUpperCase()
+          });
+          if (out.length >= 300) break
+        }
+        return out
+      };
+
+      function draw() {
+        const all = S.items;
+        chips.hidden = !all.length;
+        if (!all.length) {
+          list.replaceChildren(el('div', 'В этом списке пока нет серверов.', 'empty'));
+          info.textContent = 'Список пуст';
+          more.hidden = true;
+          return
+        }
+        const cnt = {};
+        all.forEach(x => {
+          cnt[x.p] = (cnt[x.p] || 0) + 1
+        });
+        const keys = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
+        chips.replaceChildren(...[
+          ['all', 'Все', all.length], ...keys.map(k => [k, k, cnt[k]])
+        ].map(([k, t, n]) => {
+          const b = el('button', t);
+          b.type = 'button';
+          b.setAttribute('aria-pressed', String(S.proto === k));
+          b.append(el('i', n));
+          b.onclick = () => {
+            S.proto = k;
+            S.n = 20;
+            draw()
+          };
+          return b
+        }));
+        const s = S.q.toLowerCase(),
+          f = all.filter(x => (S.proto === 'all' || x.p === S.proto) && (!s || (x.n + ' ' + x.p).toLowerCase().includes(s)));
+        if (!f.length) {
+          list.replaceChildren(el('div', 'Ничего не нашлось. Измени запрос или сбрось фильтр.', 'empty'));
+          info.textContent = 'Найдено: 0 из ' + all.length;
+          more.hidden = true;
+          return
+        }
+        list.replaceChildren(...f.slice(0, S.n).map(x => {
+          const b = el('button', null, 'srv'),
+            sm = el('small', x.p);
+          b.type = 'button';
+          b.title = x.n;
+          b.append(el('span', x.n), sm);
+          b.onclick = async () => {
+            if (await copy(x.u)) {
+              b.classList.add('done');
+              sm.textContent = 'Скопировано';
+              say('Сервер скопирован');
+              setTimeout(() => {
+                b.classList.remove('done');
+                sm.textContent = x.p
+              }, 1600)
+            } else say('Не удалось скопировать сервер')
+          };
+          return b
+        }));
+        info.textContent = 'Найдено: ' + f.length + ' из ' + all.length;
+        more.hidden = f.length <= S.n
+      }
+      async function load(k, force) {
+        const my = ++seq;
+        S.k = k;
+        S.proto = 'all';
+        S.q = '';
+        q.value = '';
+        S.n = 20;
+        tabs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
+        if (cache[k] && !force) {
+          S.items = cache[k];
+          return draw()
+        }
+        S.items = [];
+        chips.hidden = true;
+        more.hidden = true;
+        info.textContent = 'Загружаю список…';
+        list.replaceChildren(...Array.from({
+          length: 5
+        }, () => el('div', null, 'skel')));
+        try {
+          const r = await fetch(P.find(p => p.k === k).u, {
+            cache: 'no-store'
+          });
+          if (!r.ok) throw new Error('http');
+          const items = parse(await r.text());
+          if (my !== seq) return;
+          cache[k] = S.items = items;
+          draw()
+        } catch (e) {
+          if (my !== seq) return;
+          list.replaceChildren(el('div', 'Список не загрузился. Проверь интернет и нажми вкладку ещё раз.', 'empty'));
+          info.textContent = 'Ошибка загрузки'
+        }
+      }
+      tabs.forEach(b => {
+        b.onclick = () => load(b.dataset.l, S.k === b.dataset.l)
+      });
+      let st;
+      q.oninput = () => {
+        clearTimeout(st);
+        st = setTimeout(() => {
+          S.q = q.value.trim();
+          S.n = 20;
+          if (S.items.length) draw()
+        }, 140)
+      };
+      more.onclick = () => {
+        S.n += 20;
+        draw()
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(([e]) => {
+          if (e.isIntersecting) {
+            io.disconnect();
+            load('standard')
+          }
+        }, {
+          rootMargin: '400px'
+        });
+        io.observe($('#servers'))
+      } else load('standard');
+
+
+      /* салют: ракеты, взрывы и следы */
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let rk = [],
+        sp = [],
+        cv, cx, raf = 0;
+
+      function burst(x, y, c) {
+        for (let i = 0; i < 60; i++) {
+          const a = Math.random() * 6.283,
+            v = Math.random() * 5.5 + .5;
+          sp.push({
+            x,
+            y,
+            c,
+            vx: Math.cos(a) * v,
+            vy: Math.sin(a) * v,
+            l: 1,
+            d: .009 + Math.random() * .012
+          })
+        }
+      }
+
+      function frame() {
+        cx.globalCompositeOperation = 'destination-out';
+        cx.globalAlpha = 1;
+        cx.fillStyle = 'rgba(0,0,0,.22)';
+        cx.fillRect(0, 0, cv.width, cv.height);
+        cx.globalCompositeOperation = 'lighter';
+        rk = rk.filter(r => {
+          if (r.w > 0) {
+            r.w--;
+            return true
+          }
+          r.y += r.vy;
+          r.vy += .12;
+          cx.fillStyle = r.c;
+          cx.fillRect(r.x - 1.5, r.y, 3, 10);
+          if (r.vy < -1) return true;
+          burst(r.x, r.y, r.c);
+          return false
+        });
+        sp = sp.filter(p => {
+          const x = p.x,
+            y = p.y;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= .97;
+          p.vy = p.vy * .97 + .07;
+          p.l -= p.d;
+          if (p.l <= 0) return false;
+          cx.globalAlpha = p.l;
+          cx.strokeStyle = p.c;
+          cx.lineWidth = 2.4;
+          cx.beginPath();
+          cx.moveTo(x, y);
+          cx.lineTo(p.x, p.y);
+          cx.stroke();
+          return true
+        });
+        if (rk.length || sp.length) raf = requestAnimationFrame(frame);
+        else {
+          raf = 0;
+          cx.clearRect(0, 0, cv.width, cv.height)
+        }
+      }
+
+      function boom() {
+        if (calm) return;
+        if (!cv) {
+          cv = document.createElement('canvas');
+          cv.id = 'fx';
+          document.body.append(cv);
+          cx = cv.getContext('2d')
+        }
+        if (!raf) {
+          cv.width = innerWidth;
+          cv.height = innerHeight
+        }
+        const hue = ['#f2cf87', '#8fd3ff', '#ff5d78', '#6fe3b0', '#c79bff'];
+        for (let i = 0; i < 7; i++) {
+          const h = innerHeight * (.54 + Math.random() * .32);
+          rk.push({
+            x: innerWidth * (.1 + Math.random() * .8),
+            y: innerHeight,
+            vy: -Math.sqrt(.24 * h),
+            c: hue[i % 5],
+            w: i * 14
+          })
+        }
+        if (!raf) raf = requestAnimationFrame(frame)
+      }
+      $('#boom').onclick = boom;
+      /* отсчёт до 2027 */
+      const NY = new Date(2027, 0, 1).getTime(),
+        pad = n => String(n).padStart(2, '0');
+      let tm = 0;
+
+      function tick() {
+        const d = NY - Date.now();
+        if (d <= 0) {
+          clearInterval(tm);
+          $('#cells').hidden = true;
+          $('#ct').textContent = 'С Новым 2027 годом!';
+          boom();
+          return
+        }
+        $('#cd').textContent = pad(Math.floor(d / 864e5));
+        $('#ch').textContent = pad(Math.floor(d / 36e5) % 24);
+        $('#cm').textContent = pad(Math.floor(d / 6e4) % 60);
+        $('#cs').textContent = pad(Math.floor(d / 1e3) % 60)
+      }
+      if (NY > Date.now()) tm = setInterval(tick, 1000);
+      tick();
+      /* появление блоков и наклон карточек */
+      if (!calm && 'IntersectionObserver' in window) {
+        const ro = new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.remove('hide');
+            ro.unobserve(e.target)
+          }
+        }));
+        document.querySelectorAll('main>section:not(.hero)').forEach(x => {
+          x.classList.add('rv', 'hide');
+          ro.observe(x)
+        })
+      }
+      if (!calm && matchMedia('(pointer:fine)').matches) document.querySelectorAll('.plan').forEach(c => {
+        c.onmousemove = e => {
+          const r = c.getBoundingClientRect(),
+            x = (e.clientX - r.left) / r.width - .5,
+            y = (e.clientY - r.top) / r.height - .5;
+          c.style.transform = `perspective(700px) rotateX(${-y*9}deg) rotateY(${x*9}deg) translateY(-4px)`
+        };
+        c.onmouseleave = () => {
+          c.style.transform = ''
+        }
+      });
+      $('#y').textContent = new Date().getFullYear();
+    })();
+  </script>
+  <script>
+    (() => {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const bar = document.createElement('div');
+      bar.id = 'bar';
+      document.body.append(bar);
+      const prog = () => {
+        bar.style.transform = `scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`
+      };
+      addEventListener('scroll', prog, {
+        passive: true
+      });
+      prog();
+      if (calm) return;
+      /* падающие звёзды */
+      for (let i = 0; i < 3; i++) {
+        const s = document.createElement('i');
+        s.className = 'shoot';
+        s.style.cssText = `top:${8+i*21}%;left:${14+i*28}%;animation-delay:${i*3.1}s`;
+        document.body.append(s)
+      }
+      /* искры по нажатию на кнопку */
+      addEventListener('click', e => {
+        const b = e.target.closest('.btn');
+        if (!b || !e.detail) return;
+        const n = b.dataset.copy ? 18 : 9,
+          col = ['#f2cf87', '#8fd3ff', '#ff5d78', '#6fe3b0'];
+        for (let i = 0; i < n; i++) {
+          const s = document.createElement('i'),
+            a = i / n * 6.283,
+            d = 40 + Math.random() * 50;
+          s.className = 'spark';
+          s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;background:${col[i%4]}`;
+          document.body.append(s);
+          s.animate([{
+            transform: 'translate(0,0) scale(1.4)',
+            opacity: 1
+          }, {
+            transform: `translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(0)`,
+            opacity: 0
+          }], {
+            duration: 700,
+            easing: 'cubic-bezier(.1,.8,.3,1)'
+          }).onfinish = () => s.remove()
+        }
+      }, true);
+      /* цифры отсчёта перелистываются */
+      document.querySelectorAll('#cells b').forEach(b => {
+        let v = b.textContent;
+        new MutationObserver(() => {
+          if (b.textContent === v) return;
+          v = b.textContent;
+          b.animate([{
+            transform: 'translateY(-45%) scale(.8)',
+            opacity: 0
+          }, {
+            transform: 'none',
+            opacity: 1
+          }], {
+            duration: 450,
+            easing: 'cubic-bezier(.2,.9,.3,1.5)'
+          })
+        }).observe(b, {
+          childList: true
+        })
+      });
+    })();
+  </script>
+</body>
+
+</html>
