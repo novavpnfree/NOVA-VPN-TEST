@@ -1295,7 +1295,20 @@
       background: linear-gradient(90deg, var(--ice), var(--gold), var(--berry));
       pointer-events: none
     }
-  </style>
+  
+.art canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab}
+.sec{scroll-margin-top:60px}
+h1 em{background-image:linear-gradient(100deg,#fff5d8,#f2cf87,#8fd3ff,#ff5d78,#fff5d8);background-size:300% 100%;animation:sheen 8s linear infinite}
+@keyframes sheen{to{background-position:300% 0}}
+.btn.ghost.done{color:#06080d}
+.plan [data-copy]{margin-top:0}.plan .happ{margin-top:auto}
+.dock{position:fixed;z-index:55;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:99px;background:rgba(6,9,16,.95);box-shadow:0 10px 40px #000;transform:translateY(160%);visibility:hidden;transition:.35s}
+.dock{flex-wrap:wrap;border-radius:28px}
+.dock.on{transform:none;visibility:visible}.dock .btn{padding:0 14px}.dock .happ{flex:1}
+@media(min-width:860px){.dock{display:none}}
+@media(max-width:859px){.toast{bottom:calc(88px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}.cta .btn{flex:1 1 100%;min-height:54px}.cmp table{min-width:0;table-layout:fixed}.cmp th,.cmp td{padding:11px 3px;font-size:11px;overflow-wrap:anywhere}.cmp th:first-child,.cmp td:first-child{padding-left:8px}}
+@media(max-width:639px){.plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:16px 16px 22px;scroll-padding:0 16px;scrollbar-width:none}.plan{flex:0 0 84%;scroll-snap-align:start}}
+</style>
 </head>
 
 <body>
@@ -1425,66 +1438,12 @@
           <a class="btn ghost" href="#plans">Все подписки</a>
         </div>
       </div>
-      <div class="art">
-        <svg viewBox="0 0 320 320" role="img" aria-label="Щит NOVA над зимним лесом под северным сиянием">
-          <defs>
-            <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#050d22" />
-              <stop offset="1" stop-color="#17407a" />
-            </linearGradient>
-            <linearGradient id="au" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#6fe3b0" stop-opacity="0" />
-              <stop offset=".45" stop-color="#8fd3ff" stop-opacity=".6" />
-              <stop offset="1" stop-color="#b080ff" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#fff3d2" />
-              <stop offset=".5" stop-color="#f2cf87" />
-              <stop offset="1" stop-color="#b9852f" />
-            </linearGradient>
-            <radialGradient id="gl">
-              <stop offset="0" stop-color="#f2cf87" stop-opacity=".4" />
-              <stop offset="1" stop-color="#f2cf87" stop-opacity="0" />
-            </radialGradient>
-            <clipPath id="cp">
-              <circle cx="160" cy="160" r="152" />
-            </clipPath>
-            <path id="pine" d="M0 -34L13 -10H6L17 6H8L21 26H-21L-8 6H-17L-6 -10H-13Z" fill="#06142b" />
-          </defs>
-          <circle cx="160" cy="160" r="152" fill="url(#sk)" />
-          <g clip-path="url(#cp)">
-            <path d="M-20 130C50 70 110 120 180 80S300 90 340 70V190H-20Z" fill="url(#au)" />
-            <g fill="#fff">
-              <circle cx="40" cy="60" r="1.4" />
-              <circle cx="92" cy="34" r="1.1" />
-              <circle cx="150" cy="30" r="1.3" />
-              <circle cx="214" cy="26" r="1.5" />
-              <circle cx="62" cy="108" r="1" />
-              <circle cx="252" cy="130" r="1.1" />
-            </g>
-            <circle cx="258" cy="58" r="15" fill="#fff3d2" />
-            <circle cx="265" cy="53" r="13" fill="#091630" />
-            <path d="M-10 250 66 138l34 44 40-64 56 78 34-36 60 90v50H-10Z" fill="#0f2c58" />
-            <path d="M66 138 78 154 66 162 54 154ZM140 118 154 138 140 146 126 138ZM230 160 238 172 230 178 219 172Z" fill="#e6f2ff" />
-            <path d="M-10 262Q70 240 160 256T340 250V330H-10Z" fill="#eaf5ff" />
-            <use href="#pine" x="34" y="254" />
-            <use href="#pine" x="66" y="264" />
-            <use href="#pine" x="256" y="256" />
-            <use href="#pine" x="290" y="266" />
-          </g>
-          <circle cx="160" cy="160" r="152" fill="none" stroke="#bee1ff" stroke-opacity=".3" stroke-width="2" />
-          <circle cx="160" cy="150" r="100" fill="url(#gl)" />
-          <path d="M160 53 163.1 61.8 172.4 62 164.9 67.6 167.6 76.5 160 71.2 152.4 76.5 155.1 67.6 147.6 62 156.9 61.8Z" fill="url(#gd)" />
-          <path d="M160 82 220 104v50c0 40-25 68-60 82-35-14-60-42-60-82v-50Z" fill="#070d1f" fill-opacity=".92" stroke="url(#gd)" stroke-width="4" stroke-linejoin="round" />
-          <path d="M136 200V120H150L172 168V120H184V200H170L148 152V200Z" fill="url(#gd)" />
-          <path d="M240 112 242 118 248 120 242 122 240 128 238 122 232 120 238 118ZM84 92 85.5 96.5 90 98 85.5 99.5 84 104 82.5 99.5 78 98 82.5 96.5Z" fill="#fff3d2" />
-        </svg>
-      </div>
+      <div class="art"><canvas id="globe" role="img" aria-label="Вращающийся глобус с соединениями"></canvas></div>
     </section>
 
     <section class="wrap sec">
       <div class="count">
-        <h2 id="ct">До 2027 года осталось</h2>
+        <h2 id="ct">С Новым 2027 годом! До весны:</h2>
         <div class="cells" id="cells">
           <div><b id="cd">00</b><span>дней</span></div>
           <div><b id="ch">00</b><span>часов</span></div>
@@ -2241,7 +2200,7 @@
     <circle cx="89" cy="23" r="1.2" fill="#fff" fill-opacity=".7" />
   </svg>
   <footer>
-    <div class="wrap"><span>© <span id="y">2026</span> NOVA VPN</span><span>Создано для зимы и хорошего настроения</span></div>
+    <div class="wrap"><span>© <span id="y">2027</span> NOVA VPN</span><span>Создано для зимы и хорошего настроения</span></div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2652,7 +2611,7 @@
       }
       $('#boom').onclick = boom;
       /* отсчёт до 2027 */
-      const NY = new Date(2027, 0, 1).getTime(),
+      const NY = new Date(2027, 2, 1).getTime(),
         pad = n => String(n).padStart(2, '0');
       let tm = 0;
 
@@ -2661,7 +2620,7 @@
         if (d <= 0) {
           clearInterval(tm);
           $('#cells').hidden = true;
-          $('#ct').textContent = 'С Новым 2027 годом!';
+          $('#ct').textContent = 'Весна пришла!';
           boom();
           return
         }
@@ -2697,6 +2656,40 @@
         }
       });
       $('#y').textContent = new Date().getFullYear();
+{
+const mk=(t,k)=>{const a=document.createElement('a');a.className='btn happ';a.textContent=t;a.href='happ://add/'+P.find(p=>p.k===k).u;return a};
+document.querySelectorAll('.plan [data-copy]').forEach(b=>{b.before(mk('Добавить в Happ',b.dataset.copy));b.classList.add('ghost')});
+const cta=$('.cta [data-copy]');cta.before(mk('Добавить AUTO в Happ','auto'));cta.classList.add('ghost');
+const dock=document.createElement('div');dock.className='dock';
+dock.innerHTML='<button class="btn ghost" type="button" data-copy="auto">Копировать</button><button class="btn ghost" type="button" aria-label="Поделиться сайтом">⤴</button>';
+dock.prepend(mk('AUTO в Happ','auto'));document.body.append(dock);
+dock.lastElementChild.onclick=async()=>{if(navigator.share)navigator.share({title:'NOVA VPN',url:location.href}).catch(()=>{});else say(await copy(location.href)?'Ссылка на сайт скопирована':'Не удалось скопировать')};
+const show=()=>dock.classList.toggle('on',scrollY>420);addEventListener('scroll',show,{passive:true});show();
+addEventListener('click',e=>{if(e.target.closest('a[href^="happ:"]'))setTimeout(()=>{if(!document.hidden)say('Не открылось? Нажми «Скопировать»')},1800)});
+const gc=$('#globe'),g=gc.getContext('2d');
+const pts=Array.from({length:520},(_,i)=>{const y=1-(i+.5)/260,r=Math.sqrt(1-y*y);return[Math.cos(i*2.39996)*r,y,Math.sin(i*2.39996)*r]});
+let a=0,v=.004,px=null,seen=true,W=0;
+const pr=([x,y,z],h=1)=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a);return[W/2+X*W*.37*h,W/2+(y*.93-Z*.36)*W*.37*h,y*.36+Z*.93]};
+const draw=t=>{
+const w=Math.round(gc.clientWidth*Math.min(devicePixelRatio||1,1.5));if(w!==W)gc.width=gc.height=W=w;
+g.clearRect(0,0,W,W);
+const gr=g.createRadialGradient(W/2,W/2,W*.2,W/2,W/2,W/2);gr.addColorStop(0,'#0b2247');gr.addColorStop(.72,'#1c5f9c55');gr.addColorStop(1,'#0000');
+g.fillStyle=gr;g.fillRect(0,0,W,W);g.fillStyle='#bfe4ff';
+for(const p of pts){const[x,y,z]=pr(p);g.globalAlpha=z>0?.25+z*.7:.1;g.fillRect(x,y,W/170,W/170)}
+[[12,190],[60,300],[150,410],[95,260],[220,480]].forEach(([i,j],k)=>{
+const at=s=>{const q=pts[i].map((n,d)=>n*(1-s)+pts[j][d]*s),l=Math.hypot(...q);return pr(q.map(n=>n/l),1+.28*Math.sin(Math.PI*s))};
+g.strokeStyle=g.fillStyle=['#f2cf87','#8fd3ff','#6fe3b0','#ff5d78','#c79bff'][k];
+g.globalAlpha=.55;g.lineWidth=W/240;g.beginPath();
+for(let s=0;s<=24;s++){const[x,y]=at(s/24);s?g.lineTo(x,y):g.moveTo(x,y)}
+g.stroke();const[x,y]=at((t/2600+k*.21)%1);g.globalAlpha=1;g.beginPath();g.arc(x,y,W/80,0,7);g.fill()});
+g.globalAlpha=1};
+gc.onpointerdown=e=>{px=e.clientX;gc.setPointerCapture(e.pointerId)};
+gc.onpointermove=e=>{if(px===null)return;v=(e.clientX-px)*.008;a+=v;px=e.clientX;if(calm)draw(0)};
+gc.onpointerup=gc.onpointercancel=()=>px=null;
+if('IntersectionObserver'in window)new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(gc);
+const loop=t=>{if(seen){if(px===null){a+=v;v+=(.004-v)*.03}draw(t)}requestAnimationFrame(loop)};
+calm?draw(0):requestAnimationFrame(loop)
+}
     })();
   </script>
   <script>
